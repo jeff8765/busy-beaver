@@ -1,13 +1,13 @@
 # busy-beaver
 
-[![Coq proofs](https://github.com/jeff87654/busy-beaver/actions/workflows/coq.yml/badge.svg?branch=main)](https://github.com/jeff87654/busy-beaver/actions/workflows/coq.yml)
+[![Coq proofs](https://github.com/jeff8765/busy-beaver/actions/workflows/coq.yml/badge.svg?branch=main)](https://github.com/jeff8765/busy-beaver/actions/workflows/coq.yml)
 
 Busy beaver machines with machine-checked proofs. Every bound in the tables below is a Coq theorem, checked with no
 axioms (`Print Assumptions` reports "Closed under the global context"), unless it is marked "on paper". Machines are
 named by their standard strings; the short names (M8, n1, ...) are labels used in the write-ups.
 
 The working notes behind these results are in a companion repository,
-[busy-beaver-notebook](https://github.com/jeff87654/busy-beaver-notebook). It holds the search plans, investigation
+[busy-beaver-notebook](https://github.com/jeff8765/busy-beaver-notebook). It holds the search plans, investigation
 reports, tools, dead ends and lessons, and is written mainly for other people's AI agents. It is an unverified lab
 notebook: only what is proved here counts.
 

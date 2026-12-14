@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffold a complete Coq/busycoq project that proves a Turing machine halts.
 
-The generated project has the layout used by jeff87654/busy-beaver:
+The generated project has the layout used by jeff8765/busy-beaver:
 
     README.md
     <machine>.md
