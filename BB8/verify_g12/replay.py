@@ -134,7 +134,10 @@ def verify(here, files, out, machine, theorems, kernel):
             check(text.count(CLOSED) == len(theorems), 'Not every conclusion is closed.')
     if kernel:
         say('Checking Probe.Statements and its dependencies with coqchk.')
-        run('coqchk', [coqchk, *load, 'Probe.Statements'], retain=False)
+        # coqchk leaves the vm_compute machine off by default. Without it the route and
+        # residue computations of G12-8 take over 90 minutes to recheck.
+        run('coqchk', [coqchk, '-bytecode-compiler', 'yes', *load, 'Probe.Statements'],
+            retain=False)
     for name, data in files.items():
         check((work / name).read_bytes() == data, f'Source changed during replay: {name}')
     checked = 'coqchk Probe.Statements' if kernel else 'coqchk skipped'

@@ -58,6 +58,7 @@ and its dependencies. The two extensions use separate build directories because 
 
 The program prints the location of `report.txt`, `logs/Probe.Statements.log` and `logs/coqchk.log`.
 The default parent directory is `recheck/`. With `--hashes-only` the program stops before compilation.
+The `coqchk` pass uses `-bytecode-compiler yes`, so like `coqc` it trusts the `vm_compute` machine.
 With `--no-kernel` it skips the separate `coqchk` pass. A full check ends with a line beginning
 
 ```
