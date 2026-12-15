@@ -1,6 +1,27 @@
 # BB8/: 8 states, 2 symbols
 
-## Current entry | G12-8
+## Current entry | G12-8S
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ
+
+This extension of [G12](../BB7/verify_g12/) redirects F1 to H and sets E0 to `0LC`.
+It halts on a blank tape with H reading one. The running time t includes the final `1RZ`.
+
+    f_(ω+1)(172) < σ < t < f_(ω+1)(173)
+    graham(173) < σ < t < graham(174)
+    σ mod 10^12 = 297662721693
+
+- The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) explains the 321 folds and the four repetition counts in the last word.
+- [`verify_split/`](verify_split/) gives the Coq proofs and rebuild instructions.
+  Start with [`exact_split` and `BB8_lower172`](verify_split/Split/UResult.v)
+  and [`split_digits`](verify_split/Split/Digits.v).
+- [`compare_direct`](verify_split/comparison/Split/Compare.v) places the entire time of G12-8
+  below the score of G12-8S, using the same parser and convention for the last step.
+
+Found in this project, 2026-12-15. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions)
+credits ctpoyo and GPT 6.3 Astra with the December machine that differs only at E0, where it has `1LD`.
+
+## Direct extension | G12-8
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ
 
@@ -21,7 +42,7 @@ It halts from the blank tape on H1. The last instruction `1RZ` counts as a step 
 
 Found in this project, 2026-12-15.
 
-## Previous entry | M8
+## Earlier entry | M8
 
     1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---
 

@@ -1,4 +1,4 @@
-"""Shared clean-room check for BB8/verify_g12 and BB9/verify_g12.
+"""Fresh builds for the eight- and nine-state G12 extensions.
 
 Each sources.sha256 lists the complete input in dependency order, including
 the external BusyCoq files. Only these sources are copied into the build.
@@ -33,6 +33,10 @@ def digest(raw):
 def source_path(here, busy, name):
     """Map logical source names to the shared and machine-specific files."""
     lib, filename = name.split('/')
+    if here.name == 'comparison' and here.parent.name == 'verify_split' and not (here / name).is_file():
+        here = here.parent
+    if here.name == 'verify_split' and lib in ('BB8', 'G12', 'GCert'):
+        here = here.parent / 'verify_g12'
     root = here.parents[1]
     if lib == 'BusyCoq':
         return busy / filename
@@ -76,6 +80,38 @@ def executable(program):
     return str(Path(path).resolve())
 
 
+def kernel_progress(log):
+    """Show the most recent constant or library in a bounded tail of the log."""
+    try:
+        with log.open('rb') as stream:
+            stream.seek(max(0, log.stat().st_size - 16384))
+            tail = stream.read(16384)
+    except OSError:
+        return ''
+    for line in reversed(tail.splitlines()):
+        line = line.strip()
+        if line.lower().startswith((b'checking cst:', b'checking library:')):
+            return ', ' + line[:180].decode('utf8', 'replace')
+    return ''
+
+
+def run_coqchk(command, **kwargs):
+    log = Path(kwargs['stdout'].name)
+    start = time.monotonic()
+    with subprocess.Popen(command, **kwargs) as process:
+        try:
+            while True:
+                try:
+                    process.wait(timeout=120)
+                    return process
+                except subprocess.TimeoutExpired:
+                    elapsed = int(time.monotonic() - start)
+                    print(f'coqchk running for {elapsed} seconds{kernel_progress(log)}', flush=True)
+        except BaseException:
+            process.kill()
+            raise
+
+
 def verify(here, files, out, machine, theorems, kernel):
     proof = files[PROBE].decode('utf8')
     selected = re.findall(r'(?m)^Print Assumptions ([a-zA-Z0-9_.]+)\.$', proof)
@@ -109,8 +145,9 @@ def verify(here, files, out, machine, theorems, kernel):
         start = time.monotonic()
         log = logs / (label + '.log')
         with log.open('wb') as stream:
-            r = subprocess.run(command, cwd=work, env=env, creationflags=FLAGS,
-                               stdout=stream, stderr=subprocess.STDOUT)
+            runner = run_coqchk if label == 'coqchk' else subprocess.run
+            r = runner(command, cwd=work, env=env, creationflags=FLAGS,
+                       stdout=stream, stderr=subprocess.STDOUT)
         say(f'{label} exit {r.returncode} seconds {time.monotonic()-start:.2f}')
         if r.returncode:
             with log.open('rb') as stream:
@@ -145,7 +182,7 @@ def verify(here, files, out, machine, theorems, kernel):
         f'seconds {time.monotonic()-started:.2f}')
 
 
-def main(here, machine, theorems):
+def main(here, machine, theorems, comparison=None):
     p = argparse.ArgumentParser(description=f'Check the {here.parent.name} G12 extension')
     p.add_argument('--busy', type=Path, default=os.environ.get('BUSYCOQ'),
                    help='Pinned BusyCoq verify directory')
@@ -154,7 +191,13 @@ def main(here, machine, theorems):
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--hashes-only', action='store_true', help='Only validate the sources')
     mode.add_argument('--no-kernel', action='store_true', help='Skip the separate coqchk pass')
+    if comparison:
+        p.add_argument('--comparison', action='store_true',
+                       help='Check the separate proof comparing G12-8S with G12-8')
     args = p.parse_args()
+    if comparison and args.comparison:
+        here = here / 'comparison'
+        theorems = comparison
     if args.busy is None:
         p.error('set BUSYCOQ or supply --busy /path/to/busycoq/verify')
     files = sources(here, args.busy)
