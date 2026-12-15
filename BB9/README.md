@@ -1,6 +1,31 @@
 # BB9/: 9 states, 2 symbols
 
-## Current entry | G12-9B
+## Current entry | G12-9R
+
+    1RB1RG_1LC0RA_0LI0LD_0LE1LB_1LF1LD_1LG1LH_1LA0RG_0RB0RC_1RZ1RH
+
+G12-9R runs two countdowns. The first reaches a single capped block and builds a new row.
+The new row has odd length, so the second countdown reaches the halt.
+
+    f_(ω+1)(f_(ω+1)(36)) < σ < t       (relay_result)
+
+The machine starts in A on a blank tape. I0 is `1RZ`, which adds one step and one to the score.
+The [direct comparison](verify_relay/Meter/Compare.v) proves that **the score exceeds the entire
+running time of G12-9B**. The same bound separates the two, with
+`t(G12-9B) < f_(ω+1)(f_(ω+1)(36)) < σ(G12-9R)`.
+
+- The [write-up](1RB1RG_1LC0RA_0LI0LD_0LE1LB_1LF1LD_1LG1LH_1LA0RG_0RB0RC_1RZ1RH.md) explains the turns and how the proof determines the reload parity.
+- [`verify_relay/`](verify_relay/) has the Coq sources and rebuild instructions.
+  [`relay_explicit`](verify_relay/Relay/RResult.v) expands the hierarchy bound.
+  [`bank_time`](verify_relay/Meter/BCeiling.v) bounds the earlier machine’s time.
+  The [probe](verify_relay/Probe/Statements.v) checks eight conclusions in CI job `bb9-relay`.
+
+Jeff Ketchersid found [G12](../BB7/verify_g12/), whose score exceeds f_(ω+1)(30), and directed the search.
+In the working labels, G12-9R changes E1 from `1LC` to `1LH` and fills the old halt A0 with `0LI`.
+It adds H = `0RD0RA` and I = `1RZ1RH` and starts in F. OpenAI Codex (GPT-6) found and analysed
+the machine and wrote the Coq proof and comparison on 2026-12-15.
+
+## Superseded entry | G12-9B
 
     1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF
 

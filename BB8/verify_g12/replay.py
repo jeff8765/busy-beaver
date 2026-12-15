@@ -37,6 +37,8 @@ def source_path(here, busy, name):
         here = here.parent
     if here.name == 'verify_split' and lib in ('BB8', 'G12', 'GCert'):
         here = here.parent / 'verify_g12'
+    if here.name == 'verify_relay' and lib in ('BB9', 'G12', 'GCert', 'Bank'):
+        here = here.parent / 'verify_bank'
     if here.name == 'verify_bank' and lib in ('BB9', 'G12', 'GCert', 'Compare'):
         here = here.parent / 'verify_g12'
     root = here.parents[1]
