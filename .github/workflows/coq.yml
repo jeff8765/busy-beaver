@@ -1,6 +1,6 @@
 name: Coq proofs
 
-# Builds busycoq at the pinned commit with Coq 8.20.1 and checks the proofs of each entry: BB8/verify, BB8/verify_m8, BB8/verify_g12, BB8/verify_split, BB9/verify_g12, BB9/verify_bank,
+# Builds busycoq at the pinned commit with Coq 8.20.1 and checks the proofs of each entry: BB8/verify, BB8/verify_m8, BB8/verify_g12, BB8/verify_split, BB9/verify_g12, BB9/verify_bank, BB9/verify_relay,
 # BB9/verify_fw2 (stage 1), BB9/verify_c04, BB9/verify_f3, BB9/verify_c7, BB9/verify_h003, BB9/verify_q9, BB7/, BB7/kropitz, BB7/verify_g12, BB7/holdouts, BB11/verify (without the n1 comparison), BB12/verify_m12, BB12/verify_p12, BB13/, BB14/, BB15/, BB16/, BB17/, BB18/, BB19/, BB20/, BB21/, BB25/, BB29/ to BB33/, BB34_2/, BB43/, BB53/, BB73/, BB83/, BB34/, BB44/, BB54/, BB64/, BB74/, BB35/, FGH/, PA/m238, PA/goldbach and ZF/. Not built here, because they take long
 # (recorded local builds are in their directories): BB10/ (about 20 minutes), BB11/'s comparison with n1 (about 6 minutes), BB12/verify (about 3 hours) and stage 2 of
 # BB9/verify_fw2 (about 2 hours).
@@ -62,6 +62,7 @@ jobs:
       bb8-split: ${{ steps.f.outputs.bb8-split }}
       bb9-g12: ${{ steps.f.outputs.bb9-g12 }}
       bb9-bank: ${{ steps.f.outputs.bb9-bank }}
+      bb9-relay: ${{ steps.f.outputs.bb9-relay }}
       bb7-holdouts: ${{ steps.f.outputs.bb7-holdouts }}
       zf: ${{ steps.f.outputs.zf }}
     steps:
@@ -178,6 +179,9 @@ jobs:
               - '!**/*.md'
             bb9-bank:
               - '{BB9/verify_bank/**,BB9/verify_g12/Compare/**,BB9/verify_q9/lib/**,BB9/verify_q9/q9/**,BB9/verify_g12/BB9/**,BB9/verify_g12/G12/**,BB9/verify_g12/GCert/**,BB8/verify_g12/replay.py,BB8/verify_g12/GCert/Graham.v,BB7/verify_g12/G12/**,BB7/verify_g12/GCert/**}'
+              - '!**/*.md'
+            bb9-relay:
+              - '{BB9/verify_relay/**,BB9/verify_bank/Bank/**,BB9/verify_g12/BB9/**,BB9/verify_g12/G12/**,BB9/verify_g12/GCert/**,BB8/verify_g12/replay.py,BB7/verify_g12/G12/**,BB7/verify_g12/GCert/**}'
               - '!**/*.md'
             bb7-holdouts:                 # compares its BB72.v / Individual72.v with BB7/verify's copies
               - '{BB7/holdouts/**,BB7/verify/BB72.v,BB7/verify/Individual72.v}'
@@ -1747,6 +1751,52 @@ jobs:
         run: |
           python3 -I -B check.py --busy "$RUNNER_TEMP/busycoq/verify" --out "$RUNNER_TEMP/g12-9b" || {
             find "$RUNNER_TEMP/g12-9b" -name coqchk.log -exec tail -n 40 {} \;
+            exit 1
+          }
+
+  bb9-relay:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb9-relay == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    container:
+      image: coqorg/coq:8.20.1@sha256:18ebf3da56e60e3ddfd7d4e51f4c53d10241a129f34e93dacbc71562dd43c57a
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Locate Coq and install Git and Python if needed
+        run: |
+          if ! command -v coqc >/dev/null; then
+            shopt -s nullglob
+            compilers=(/home/coq/.opam/*/bin/coqc)
+            test "${#compilers[@]}" -gt 0
+            dirname "${compilers[0]}" >> "$GITHUB_PATH"
+          fi
+          if ! command -v git >/dev/null || ! command -v python3 >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends git python3
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Fetch pinned BusyCoq sources
+        run: |
+          git clone https://github.com/meithecatte/busycoq.git "$RUNNER_TEMP/busycoq"
+          git -C "$RUNNER_TEMP/busycoq" checkout --detach "$BUSYCOQ_COMMIT"
+
+      - name: Check G12-9R, all 8 assumption reports and the kernel proof
+        working-directory: BB9/verify_relay
+        run: |
+          python3 -I -B check.py --busy "$RUNNER_TEMP/busycoq/verify" --out "$RUNNER_TEMP/g12-9r" || {
+            find "$RUNNER_TEMP/g12-9r" -name coqchk.log -exec tail -n 40 {} \;
             exit 1
           }
 
