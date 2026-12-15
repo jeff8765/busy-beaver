@@ -19,7 +19,7 @@ notebook: only what is proved here counts.
 | | machine | proved bound (Coq) | found by | added |
 |---|---|---|---|---|
 | [**BB(7)**](#bb7) | [G12](BB7/verify_g12/README.md) | f_(ω+1)(30) < σ | Ketchersid | 2026&#8209;12&#8209;15 |
-| [**BB(8)**](#bb8) | [G12-8S](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) | f_(ω+1)(172) < σ < t < f_(ω+1)(173) | this project | 2026&#8209;12&#8209;15 |
+| [**BB(8)**](#bb8) | [G12-8S](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) | f_(ω+1)(172) < σ < t < f_(ω+1)(173) | this project, from a machine of ctpoyo and GPT 6.3 Astra | 2026&#8209;12&#8209;15 |
 | [**BB(9)**](#bb9) | [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md) | f_(ω+1)(f_9(f_9(100))) < σ < t | this project | 2026&#8209;12&#8209;15 |
 | [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
 | [**BB(11)**](#bb11) | [C4](BB11/1RB1RH_1RC0LD_1LD1RJ_1LE1LB_1LF1LE_1RG0LE_1RA1RG_0LI1LF_0RC1LI_1RK0RG_1RZ0LB.md) | f_(ω+2)(f_(ω+2)(f_5(34))) < N | this project | 2026&#8209;11&#8209;13 |
@@ -111,8 +111,9 @@ Previous entry, now beaten by K1 (`k1_beats_champ231`): **champ_231** · [write-
   [`split_digits`](BB8/verify_split/Split/Digits.v),
   [`compare_direct`](BB8/verify_split/comparison/Split/Compare.v)
 - **Verification** — [rebuild the run and the separate comparison](BB8/verify_split/)
-- **Found by** this project, added 2026-12-15. The [December machine of ctpoyo and GPT 6.3 Astra](https://wiki.bbchallenge.org/wiki/Champions)
-  has `1LD` in E0 and agrees everywhere else.
+- **Found by** this project, by changing one transition of the
+  [December machine of ctpoyo and GPT 6.3 Astra](https://wiki.bbchallenge.org/wiki/Champions), added 2026-12-15.
+  That machine has `1LD` in E0 and agrees everywhere else. The wiki lists it with the bound f_(ω+1)(71).
 
 G12-8S finishes with more ones than the following direct extension takes steps, including its halt.
 

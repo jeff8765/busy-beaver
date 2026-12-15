@@ -45,7 +45,8 @@ All other entrances to D still use both old transitions. Change G12's former hal
 This also describes a one-slot change to the December 2026 eight-state machine credited
 to **ctpoyo and GPT 6.3 Astra** in the [Busy Beaver Wiki's Champions table](https://wiki.bbchallenge.org/wiki/Champions).
 That machine, reported above $f_{\omega+1}(71)$, has `1LD` at E0. Every other slot agrees.
-This project found G12-8S while testing continuations with the new H branch.
+This project found G12-8S by starting from that machine and trying all 32 running transitions at E0.
+The F1 redirect and the state H come from their machine. The change at E0 is ours.
 
 To follow the proof, reflect the tape and rename the printed states A through H as E, G, F, D, A, B, C, H.
 Start the following table in E. This is the orientation used in [`GMachine.v`](verify_split/Split/GMachine.v).

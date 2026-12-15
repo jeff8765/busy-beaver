@@ -18,8 +18,10 @@ It halts on a blank tape with H reading one. The running time t includes the fin
 - [`compare_direct`](verify_split/comparison/Split/Compare.v) places the entire time of G12-8
   below the score of G12-8S, using the same parser and convention for the last step.
 
-Found in this project, 2026-12-15. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions)
-credits ctpoyo and GPT 6.3 Astra with the December machine that differs only at E0, where it has `1LD`.
+Found in this project, 2026-12-15, by changing one transition of the December 2026 machine of ctpoyo and
+GPT 6.3 Astra. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions) lists that machine with the bound f_(ω+1)(71).
+It already has the F1 redirect and the state H, with `1LD` at E0. We tried all 32 running transitions at E0,
+and `0LC` gave G12-8S. The bounds above are for G12-8S only.
 
 ## Direct extension | G12-8
 
