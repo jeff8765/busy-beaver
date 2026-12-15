@@ -8,7 +8,7 @@ tools and dead ends are in [busy-beaver-notebook](https://github.com/jeff8765/bu
 
 - [`README.md`](README.md): the current entries, the superseded ones, the conventions, and the layout.
 - `BBn/README.md`: one entry's files, theorems and build commands. Multi-symbol directories are named `BB` + states +
-  symbols, for example `BB43/` for 4 states and 3 symbols.
+  symbols: `BB43/` is 4 states and 3 symbols. `BB34_2/` is the exception, with 34 states and 2 symbols.
 - `BBn/verify*/`: the Coq proofs. They use Coq 8.20.1 and [busycoq](https://github.com/meithecatte/busycoq) at commit
   `bd2e36f`, unless the directory's README says otherwise.
 - [`.github/workflows/coq.yml`](.github/workflows/coq.yml): the CI jobs. Its header explains when each one runs.
