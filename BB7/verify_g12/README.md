@@ -135,6 +135,7 @@ The checker needs no network connection or third-party Python modules.
 [check.py](check.py) checks [source hashes in compilation order](sources.sha256), allowing for line endings.
 It copies only the source files into a fresh directory, clears `COQPATH`, compiles serially,
 checks the output of each `Print Assumptions`, and runs `coqchk` on `G12.GSeven` and its dependencies.
+The `coqchk` pass uses `-bytecode-compiler yes`, so like `coqc` it trusts the `vm_compute` machine.
 The default build parent is `recheck/`. The checker prints the exact directory for the report, logs and generated files.
 
 The expected last line begins with
