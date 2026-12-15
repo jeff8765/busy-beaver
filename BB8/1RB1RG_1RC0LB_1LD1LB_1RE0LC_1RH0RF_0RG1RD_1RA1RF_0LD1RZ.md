@@ -129,8 +129,19 @@ $$
 The arithmetic tracks new powers of two modulo $2^{320}3^{20}5^{140}$.
 [`FinalCall.v`](verify_g12/GCert/FinalCall.v) checks the residue of the final height and marker
 together with the vector length and relevant levels. [`Vector.v`](verify_g12/Tail/Vector.v)
-reduces the sum of the surviving vector to these data. Applying the formula gives
-$\sigma\bmod 10^{12}=950039047533$.
+reduces the sum of the surviving vector to these data.
+
+For a small numerical check, write $j=|v|$ and $u=2a+1$. Let $k,m$ be the two levels used by
+[`pre_calc`](verify_g12/Tail/Vector.v), and let $Q$ be [`Qz`](verify_g12/G12/GMod.v).
+The following values are all taken modulo $10^{12}$.
+
+    h = 859116148050      j = 304643985921      a = 706439045972
+    k = 127245575970      m = 127245575970      Q = 672032055296
+
+    σ ≡ 3·32 + (2a+1) + h + 10 + 8j + 40Q − 2m − 6 + k(40Q − k − 9)
+      ≡ 950039047533.
+
+The two levels have the same residue. The calculation does not require them to be equal.
 
 ## 5. Comparison and verification
 

@@ -3,7 +3,7 @@
     1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD
 
 This machine writes a long row of identical five-bit blocks and later consumes two at a time.
-Each pair buys a round of growth at least as fast as the diagonal $f_\omega$.
+Each ordinary round consumes a pair and grows the leading counter at least as fast as the diagonal $f_\omega$.
 The machine halts from the blank tape. The final twelve digits of its score are **152938062305**.
 
 For the integer $b$ defined below, the time $t$ and final score $\sigma$ satisfy
@@ -132,8 +132,9 @@ $$
 j'=j+1+3a/2.
 $$
 
-The last four calls at level $j'$ suffice to make the new head exceed $f_\omega(a)$.
-The [growth argument](verify_g12/G12/ZRise.v) proves this for every round.
+The last four calls at level $j'$ suffice to bring the new head to at least $f_\omega(a)$.
+The [growth argument](verify_g12/G12/ZRise.v) uses the inequality $j'\ge a+2$
+and the [comparison of finite levels with the diagonal](verify_g12/GCert/Fgh.v).
 
 ## 4. Creating the counter and reaching the halt
 
@@ -152,12 +153,13 @@ The proof shows `source` is exactly $4b+2$.
    The result has a single $P$ block, $h=4b+2$, a positive tail and an eleven-entry vector.
 2. **Build.** Each even turn appends one $P$. The $2b+1$ turns leave $2b+2$ blocks, $h=0$ and a zero tail.
 3. **Restart.** The second fold and two turns consume one block. After the ensuing cycles there are
-   $2b+1$ blocks and the next head exceeds $f_\omega(b)$.
+   $2b+1$ blocks and the next head is at least $f_\omega(b)$.
 4. **Countdown.** Exactly $b-1$ ordinary reductions take $2b+1$ blocks to three.
-   The head now exceeds $f_\omega^{(b)}(b)$.
+   The head is now at least $f_\omega^{(b)}(b)$.
 5. **Stop.** The last fold consumes two blocks and brings the total number of folds to $b+2$.
-   With just one block left, the cycle breaks. After two even turns and a sweep left, the prefix is $X1ZX0$.
-   The [last 18 steps](verify_g12/G12/ZFinish.v) put H on zero. The final write adds one to the score.
+   With just one block left, the cycle breaks. Two even turns leave the prefix $X1ZX0$.
+   The machine sweeps left and [takes 18 more steps](verify_g12/G12/ZFinish.v) to put H on zero.
+   The final write adds one to the score.
 
 ## 5. Time and residue
 
@@ -167,8 +169,9 @@ bounds the run length by $2^{1400\sigma}$. It uses the fact that a deterministic
 cannot repeat a configuration. The two estimates together yield the strict time bound in `exact_countdown`.
 
 The score calculation uses $M=2^{16}15^{12}$ and $Q=5702330672032055296$.
-After two suitable vector calls at the same level $j$, entry $i$ has residue $40Q-2j-6+2i$ modulo $M$,
-starting at $i=0$. The [final level](verify_g12/G12/ZIndex.v) is congruent to 599315188392 modulo $10^{12}$.
+After [two calls](verify_g12/G12/ZResidue.v) at the same level $j\ge3$ on a valid vector,
+entry $i$ has residue $40Q-2j-6+2i$ modulo $M$, starting at $i=0$.
+The [final level](verify_g12/G12/ZIndex.v) is congruent to 599315188392 modulo $10^{12}$.
 [`ZDigits.v`](verify_g12/G12/ZDigits.v) sums the resulting vector and includes the final write.
 
     σ ≡ (j + 1)(40Q − j − 2) + 27 ≡ 152938062305   (mod 10^12).
