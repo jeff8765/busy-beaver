@@ -18,7 +18,7 @@ notebook: only what is proved here counts.
 
 | | machine | proved bound (Coq) | found by | added |
 |---|---|---|---|---|
-| [**BB(7)**](#bb7) | [K1](BB7/1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | f_ω(f_ω(2↑↑↑4)) < σ | Kropitz | 2026&#8209;11&#8209;29 |
+| [**BB(7)**](#bb7) | [G12](BB7/verify_g12/README.md) | f_(ω+1)(30) < σ | Ketchersid | 2026&#8209;12&#8209;15 |
 | [**BB(8)**](#bb8) | [G12-8](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ.md) | f_(ω+1)(97) < σ < t < f_(ω+1)(98) | this project | 2026&#8209;12&#8209;15 |
 | [**BB(9)**](#bb9) | [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md) | f_(ω+1)(f_9(f_9(100))) < σ < t | this project | 2026&#8209;12&#8209;15 |
 | [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
@@ -58,6 +58,20 @@ are defined in the [notes](#notes).
 ### Entry details
 
 #### BB(7)
+
+**G12** · [write-up](BB7/verify_g12/README.md) · [all 13 iterated Ackermann halters, write-ups and proofs](BB7/README.md#iterated-ackermann-halters)
+
+```
+1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RZ0RF_0RG1RD_1RA1RF
+```
+
+The [Rocq proof](BB7/verify_g12/G12/GThirty.v) puts both the score and time above 30 applications of
+$f_\omega$ starting at $2\uparrow\uparrow(2\uparrow\uparrow5)$. [Four starts](BB7/verify_g12/G12/GFour.v)
+share that lower bound. Jeff Ketchersid found G12 in the BB(7) holdouts in December 2026.
+The proof is checked by CI job `bb7-g12`.
+
+The [0LE write-up and replay](BB7/0LE/README.md) cover four smaller halters on paper.
+The [Hokanson proof](BB7/hokanson/README.md) covers both earlier December machines in Rocq.
 
 **K1** · [write-up](BB7/1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) · siblings K2 = `…_0RF0RC_1LA1RZ_…` (σ − 1) and K3 = `…_1RA1RZ_…` (same σ)
 

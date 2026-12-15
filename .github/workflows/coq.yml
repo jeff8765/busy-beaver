@@ -54,6 +54,8 @@ jobs:
       bb35: ${{ steps.f.outputs.bb35 }}
       fgh: ${{ steps.f.outputs.fgh }}
       bb7: ${{ steps.f.outputs.bb7 }}
+      bb7-hokanson: ${{ steps.f.outputs.bb7-hokanson }}
+      bb7-0le: ${{ steps.f.outputs.bb7-0le }}
       bb7-kropitz: ${{ steps.f.outputs.bb7-kropitz }}
       bb7-g12: ${{ steps.f.outputs.bb7-g12 }}
       bb8-g12: ${{ steps.f.outputs.bb8-g12 }}
@@ -145,7 +147,15 @@ jobs:
               - 'BB7/**'
               - '!BB7/holdouts/**'
               - '!BB7/kropitz/**'
+              - '!BB7/hokanson/**'
+              - '!BB7/0LE/**'
               - '!BB7/tools/k1_list_chk.py'
+              - '!**/*.md'
+            bb7-hokanson:
+              - '{BB7/hokanson/**,BB7/kropitz/*.v,BB7/verify/BB72.v,BB7/verify/Individual72.v,BB7/verify/Defs.v,BB7/verify/Uniq.v}'
+              - '!**/*.md'
+            bb7-0le:
+              - 'BB7/0LE/**'
               - '!**/*.md'
             bb7-kropitz:                  # uses BB7/verify's BB72.v, Individual72.v, Defs.v and Uniq.v
               - '{BB7/kropitz/**,BB7/tools/k1_list_chk.py,BB7/verify/BB72.v,BB7/verify/Individual72.v,BB7/verify/Defs.v,BB7/verify/Uniq.v}'
@@ -1374,6 +1384,72 @@ jobs:
               exit 1
             fi
           done
+
+  bb7-hokanson:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb7-hokanson == 'true'
+    # Rebuild all three Kropitz proofs for HBridge.eight in the same BB7 library.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    container:
+      image: coqorg/coq:8.20.1@sha256:18ebf3da56e60e3ddfd7d4e51f4c53d10241a129f34e93dacbc71562dd43c57a
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Locate Coq and install Git and Python if needed
+        run: |
+          if ! command -v coqc >/dev/null; then
+            shopt -s nullglob
+            compilers=(/home/coq/.opam/*/bin/coqc)
+            test "${#compilers[@]}" -gt 0
+            dirname "${compilers[0]}" >> "$GITHUB_PATH"
+          fi
+          if ! command -v git >/dev/null || ! command -v python3 >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends git python3
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Fetch pinned BusyCoq sources
+        run: |
+          git clone https://github.com/meithecatte/busycoq.git "$RUNNER_TEMP/busycoq"
+          git -C "$RUNNER_TEMP/busycoq" checkout --detach "$BUSYCOQ_COMMIT"
+
+      - name: Check the Hokanson entries and 180 carry examples
+        working-directory: BB7/hokanson
+        run: python3 -I -B check.py
+
+      - name: Check 12 assumption reports and run coqchk on the three roots
+        working-directory: BB7/hokanson
+        run: python3 -I -B verify.py --busy "$RUNNER_TEMP/busycoq/verify" --out "$RUNNER_TEMP/h7"
+
+  bb7-0le:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb7-0le == 'true'
+    # Computational part of the 0LE argument. There is no Coq theorem for 0LE.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check the 0LE starts and compare the two symbolic replays
+        working-directory: BB7/0LE
+        run: |
+          node --version
+          python3 -I -B le.py
 
   bb7-kropitz:
     needs: changes
