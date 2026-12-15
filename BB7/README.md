@@ -1,6 +1,17 @@
 # BB7/: 7 states, 2 symbols
 
-## Current entry: Kropitz's K1 and its siblings K2, K3
+## G12 and the seven choices of starting state
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RZ0RF_0RG1RD_1RA1RF
+
+This machine halts from the blank tape. Both its running time and its final number of ones exceed
+**30 iterations of f_ω starting at 2↑↑(2↑↑5)**. In particular, **BB(7) > f_(ω+1)(30)**.
+
+The [Rocq proof and replay instructions](verify_g12/README.md) cover the final `1RZ` under both counting conventions.
+See [`time30` and `BB7_lower30`](verify_g12/G12/GThirty.v) for the bound and
+[`seven_starts`](verify_g12/G12/GSeven.v) for the complete classification of the graph's seven blank starts.
+
+## Kropitz's K1 and its siblings K2, K3
 
     1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB      (K1)
     1RB0LC_1LC1RA_1RE0LD_0RB0LG_0RF0RC_1LA1RZ_0LC1RB      (K2, E0 = 0RF, F0 = 1LA)
