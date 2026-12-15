@@ -1,6 +1,48 @@
 # BB8/: 8 states, 2 symbols
 
-## Current entry: M8
+## Current entry | G12-8S
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ
+
+This extension of [G12](../BB7/verify_g12/) redirects F1 to H and sets E0 to `0LC`.
+It halts on a blank tape with H reading one. The running time t includes the final `1RZ`.
+
+    f_(ω+1)(172) < σ < t < f_(ω+1)(173)
+    graham(173) < σ < t < graham(174)
+    σ mod 10^12 = 297662721693
+
+- The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) explains the 321 folds and the four repetition counts in the last word.
+- [`verify_split/`](verify_split/) gives the Coq proofs and rebuild instructions.
+  Start with [`exact_split` and `BB8_lower172`](verify_split/Split/UResult.v)
+  and [`split_digits`](verify_split/Split/Digits.v).
+- [`compare_direct`](verify_split/comparison/Split/Compare.v) places the entire time of G12-8
+  below the score of G12-8S, using the same parser and convention for the last step.
+
+Found in this project, 2026-12-15. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions)
+credits ctpoyo and GPT 6.3 Astra with the December machine that differs only at E0, where it has `1LD`.
+
+## Direct extension | G12-8
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ
+
+A direct extension of [G12](../BB7/verify_g12/) with E0 redirected to a new state H.
+It halts from the blank tape on H1. The last instruction `1RZ` counts as a step and preserves the score.
+
+    f_(ω+1)(97) < σ < t < f_(ω+1)(98)             (exact_eight)
+    graham(98) < σ < t < graham(99)               (exact_eight)
+    σ mod 10^12 = 950039047533                    (eight_digits)
+
+- The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ.md) gives the tape encoding, 183 folds and final score formula.
+- [`verify_g12/`](verify_g12/) has the proofs and rebuild instructions.
+  Read [`exact_eight`](verify_g12/G12/UResult.v), [`eight_digits`](verify_g12/Tail/TailDigits.v)
+  and [`BB8_lower97`](verify_g12/G12/GEight.v). The [assumptions check](verify_g12/Probe/Statements.v)
+  covers eight theorems.
+- The lower bound on σ exceeds M8's upper bound below. The December machine of roromachine14
+  takes fewer steps than this machine writes ones ([`december_records`](verify_g12/Roro/Compare.v)).
+
+Found in this project, 2026-12-15.
+
+## Earlier entry | M8
 
     1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---
 
