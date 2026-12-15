@@ -45,6 +45,7 @@ tools and dead ends are in [busy-beaver-notebook](https://github.com/jeff8765/bu
   is off by default in `coqchk`, so large computations are redone the slow way. On the same proof, `coqchk` in the CI
   job `bb8-g12` took 97 minutes without the flag and 4 minutes with it (2026-12-15).
 - With the flag, `coqchk` trusts the `vm_compute` machine, as `coqc` already does. Say so in the proof's README.
+  Leave the flag out if `coqchk` is already fast, as in `BB7/hokanson`: the check without it is more independent.
 - If a job is slow, time `coqc` and `coqchk` separately before you shorten a proof.
 - Changing only `.md` files or `coq.yml` runs no proof job in that workflow, and a skipped job counts as passed. After
   changing how a job builds, run the workflow by hand on your branch (Actions > Coq proofs > Run workflow).
