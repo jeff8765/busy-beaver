@@ -19,8 +19,8 @@ notebook: only what is proved here counts.
 | | machine | proved bound (Coq) | found by | added |
 |---|---|---|---|---|
 | [**BB(7)**](#bb7) | [K1](BB7/1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | f_ω(f_ω(2↑↑↑4)) < σ | Kropitz | 2026&#8209;11&#8209;29 |
-| [**BB(8)**](#bb8) | [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md) | f_ω(f_ω(f_ω(12))) < σ < f_ω(f_ω(f_ω(13))) | this project | 2026&#8209;10&#8209;19 |
-| [**BB(9)**](#bb9) | [Q9](BB9/1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md) | f_(ω+1)(3↑↑↑3) < σ | Teruhashisama and Gemini | 2026&#8209;11&#8209;29 |
+| [**BB(8)**](#bb8) | [G12-8](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ.md) | f_(ω+1)(97) < σ < t < f_(ω+1)(98) | this project | 2026&#8209;12&#8209;15 |
+| [**BB(9)**](#bb9) | [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md) | f_(ω+1)(f_9(f_9(100))) < σ < t | this project | 2026&#8209;12&#8209;15 |
 | [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
 | [**BB(11)**](#bb11) | [C4](BB11/1RB1RH_1RC0LD_1LD1RJ_1LE1LB_1LF1LE_1RG0LE_1RA1RG_0LI1LF_0RC1LI_1RK0RG_1RZ0LB.md) | f_(ω+2)(f_(ω+2)(f_5(34))) < N | this project | 2026&#8209;11&#8209;13 |
 | [**BB(12)**](#bb12) | [P12](BB12/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1RZ1RF_0LL0RA_1RA0LH_1LG1LH_1RK0LJ_1LH1LI_0LL0RD_0LH1LK.md) | f_(ω+2)^8(f_3(6)) < N | this project | 2026&#8209;11&#8209;15 |
@@ -85,43 +85,40 @@ Previous entry, now beaten by K1 (`k1_beats_champ231`): **champ_231** · [write-
 
 #### BB(8)
 
-**M8** · [write-up](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md)
+**G12-8** · [write-up](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ.md) · [G12](BB7/verify_g12/) with its halt redirected to H
 
 ```
-1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---
+1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ
 ```
 
-- **Proved (Coq):** f_ω(f_ω(f_ω(12))) < σ < f_ω(f_ω(f_ω(13)))
-- **Main theorems:** `m8_halts`, `m8_fgh3`, `m8_bracket`, `m8_score_exact`
-- **Checked:** CI `bb8-m8`
-- **Found by:** this project (reduced from C04)
-- **Added:** 2026-10-19 (#27)
+- **Proved in Coq** — f_(ω+1)(97) < σ < t < f_(ω+1)(98) and graham(98) < σ < t < graham(99).
+  More precisely, f_ω^97(f_5(6) + 8) < σ < t < f_ω^97(f_20(100)). The last twelve digits of σ are 950039047533.
+- **Main theorems** — [`exact_eight`](BB8/verify_g12/G12/UResult.v), [`eight_digits`](BB8/verify_g12/Tail/TailDigits.v),
+  [`BB8_lower97`](BB8/verify_g12/G12/GEight.v)
+- **Verification** — [rebuild and check eight closed theorems](BB8/verify_g12/)
+- **Found by** this project, added 2026-12-15
+
+The previous entry [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md) has σ < f_(ω+1)(4) by [`m8_coarse`](BB8/verify_m8/Statement.v).
+[`december_records`](BB8/verify_g12/Roro/Compare.v) also places the entire time of roromachine14's December machine below G12-8's score.
 
 #### BB(9)
 
-**Q9** · [write-up](BB9/1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md) · up to exchanging A and B, champ_231 (BB(7)) with its halt C1 redirected into two new states H, I
+**G12-9** · [write-up](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md) · [G12](BB7/verify_g12/) with A1 changed and E0 redirected into H and I
 
 ```
-1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ
+1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD
 ```
 
-- **Proved (Coq):** f_(ω+1)(3↑↑↑3) < σ and graham(3↑↑↑3) < σ, so Graham's number graham(64) < σ; also f_(ω+1)(f_4(f_3(f_2(8)))) < σ; it halts after N1 + 3 rebuilds of the tape, N1 ≥ f_4(f_3(f_2(8))), by a 3-adic descent; far above h003 by growth class (f_(ω+1) against f_ω⁷), but not compared in Coq, since h003 has no proved upper bound (not yet reviewed by the bbchallenge community)
-- **Main theorems:** `q9_table`, `q9_halts`, `q9_halting_config`, `q9_score`, `q9_score_arrow`, `q9_score_graham64`, `q9_score_graham333`
-- **Checked:** CI `bb9-q9`
-- **Found by:** Teruhashisama and Gemini (November 2026, bbchallenge wiki BB(9) row, claimed; their repository has a Lean proof, not checked here); analysis and Coq proof here, done independently
-- **Added:** 2026-11-29
+- **Proved in Coq** — f_(ω+1)(f_9(f_9(100))) < σ < t. With b = [`rounds`](BB9/verify_g12/G12/ZStart.v),
+  f_10(2) < b < f_10(3), f_(ω+1)(b) < σ < t < f_(ω+1)(b + 1) and graham(b + 1) < σ < t < graham(b + 2).
+  The last twelve digits of σ are 152938062305.
+- **Main theorems** — [`exact_countdown`](BB9/verify_g12/G12/ZNine.v),
+  [`level_ten` and `explicit_nine`](BB9/verify_g12/G12/ZCeiling.v), [`both_records`](BB9/verify_g12/Compare/Faster.v)
+- **Verification** — [rebuild and check eleven closed theorems](BB9/verify_g12/)
+- **Found by** this project, added 2026-12-15
 
-Previous entry (Q9 is above it by growth class; there is no Coq comparison): **h003** · [write-up](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC.md)
-
-```
-1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC
-```
-
-- **Proved (Coq):** f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(12))))))) < σ, and f_ω⁶(6·(2↑^13 3) + 2) < σ
-- **Main theorems:** `h003_halts`, `h003_lower7_12`, `h003_lower`, `h003_beats_m8_bound`
-- **Checked:** CI `bb9-h003`
-- **Found by:** this project
-- **Added:** 2026-10-22 (#36)
+The score of G12-9 exceeds both the score and the running time of the previous entry [Q9](BB9/1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md),
+found by Teruhashisama and Gemini. [BB9/](BB9/) also covers h003 and the earlier entries.
 
 #### BB(10)
 
@@ -533,6 +530,8 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 
 ### Notes
 
+- For G12-8 and G12-9, t counts steps through the literal `1RZ`. G12-8 halts on H1, so σ = N.
+  G12-9 halts on H0, so σ = N + 1.
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
   on a 1 (K1, K2, K3: F1 undefined; champ_231/232: C1 undefined; M8 and h003: H1 undefined; Q9: I1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
   halted configuration; where it is `1RZ` read on a 0 (n1, C4, P12, M13_19, M14_fw3x4, J15_fw13, J16_w2, J17_champ, J19_sq, J20_cube, B21, W2PR, and the previous entries M11b, M12, M13, M13b, M14, M14b, M14d_18, M14_fw3, M16_B, M16_C, M17_B, J18_w2_C, M18_229round, BB18_fw3, J19, M19_fw4 and J20), σ = N + 1; R18c (R1), the previous BB(18) entries R18a (R1) and M18_4round (R1) and the earlier BB(19) entry M19_fw4_A (S1) halt on
@@ -673,7 +672,9 @@ elsewhere point at these paths.
 
 | | machine | entry | superseded by | why the files remain |
 |---|---|---|---|---|
+| BB(8) | [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md), f_ω³(12) < σ < f_ω³(13) | 2026-10-19 (#27) to 2026-12-15 | G12-8 (above M8's `m8_coarse` upper bound) | [M8 proofs](BB8/verify_m8/), CI `bb8-m8` |
 | BB(8) | [`1RB0RA_..._1LC0RH_1RG1LF`](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1RZ0LC_1RG1LD_1LC0RH_1RG1LF.txt) (champ35), σ = 12·(2↑^37 3) + 59 exactly | 2026-10-04 to 2026-10-18 | M8 (`m8_beats_champ35`) | M8's comparison loads its Coq files ([`BB8/verify/`](BB8/verify/), CI `bb8`); n1 and T12a begin with its computation |
+| BB(9) | [Q9](BB9/1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md), f_(ω+1)(3↑↑↑3) < σ | 2026-11-29 to 2026-12-15 | G12-9 (`both_records`) | [Q9 proofs](BB9/verify_q9/) used by G12-9's comparison, CI `bb9-q9` |
 | BB(9) | [`1RB0RA_..._0LI---_1RI1RC`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC.md) (h003), f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(12))))))) < σ | 2026-10-22 (#36) to 2026-11-29 | Q9 (f_(ω+1) level; no Coq comparison, h003 has no proved upper bound) | kept as published ([`BB9/verify_h003/`](BB9/verify_h003/), CI `bb9-h003`) |
 | BB(9) | [`1RB0RA_..._0LI---_1LC0RA`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_0LI---_1LC0RA.md) (C7), f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(12)))))) < σ | 2026-10-22 (#32) | h003 (one f_ω higher) | h003's proof reuses five of its files ([`BB9/verify_c7/`](BB9/verify_c7/), CI `bb9-c7`) |
 | BB(9) | [`1RB0RA_..._0LI---_0RC1RF`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_0LI---_0RC1RF.md) (f3_0RC), above M8's Coq upper bound | 2026-10-22 (#30 to #32) | C7 | C7's and h003's proofs reuse its files ([`BB9/verify_f3/`](BB9/verify_f3/), CI `bb9-f3`) |
@@ -701,7 +702,9 @@ elsewhere point at these paths.
   re-check the write-ups' rules), and a `README.md` index.
 - `FGH/`: the multi-symbol entries' bounds in the fast-growing hierarchy (`KnuthFGH.v` and one file per entry).
 - `ZF/`, `PA/`: the consistency machines, each with its own `check.py` (see their READMEs).
-- [`.github/workflows/coq.yml`](.github/workflows/coq.yml) builds every entry except BB(10) (about 20 min), M11b's comparison with n1 (about 6 min), T12a in BB(12)
+- [G12-8](BB8/verify_g12/) and [G12-9](BB9/verify_g12/) each have a `check.py` that rebuilds from source,
+  checks assumptions and runs `coqchk`.
+- [`.github/workflows/coq.yml`](.github/workflows/coq.yml) builds the existing entries except BB(10) (about 20 min), M11b's comparison with n1 (about 6 min), T12a in BB(12)
   (about 3 h) and stage 2 of fw2 (about 2 h); their recorded local builds are in their directories. On a pull request
   a job runs only when its entry's files (or files it depends on) change; editing the workflow alone runs no job. Every
   job runs in the weekly scheduled run and on manual runs (Actions > Coq proofs > Run workflow).

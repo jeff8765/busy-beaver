@@ -1,6 +1,27 @@
 # BB8/: 8 states, 2 symbols
 
-## Current entry: M8
+## Current entry | G12-8
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ
+
+A direct extension of [G12](../BB7/verify_g12/) with E0 redirected to a new state H.
+It halts from the blank tape on H1. The last instruction `1RZ` counts as a step and preserves the score.
+
+    f_(ω+1)(97) < σ < t < f_(ω+1)(98)             (exact_eight)
+    graham(98) < σ < t < graham(99)               (exact_eight)
+    σ mod 10^12 = 950039047533                    (eight_digits)
+
+- The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ.md) gives the tape encoding, 183 folds and final score formula.
+- [`verify_g12/`](verify_g12/) has the proofs and rebuild instructions.
+  Read [`exact_eight`](verify_g12/G12/UResult.v), [`eight_digits`](verify_g12/Tail/TailDigits.v)
+  and [`BB8_lower97`](verify_g12/G12/GEight.v). The [assumptions check](verify_g12/Probe/Statements.v)
+  covers eight theorems.
+- The lower bound on σ exceeds M8's upper bound below. The December machine of roromachine14
+  takes fewer steps than this machine writes ones ([`december_records`](verify_g12/Roro/Compare.v)).
+
+Found in this project, 2026-12-15.
+
+## Previous entry | M8
 
     1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---
 

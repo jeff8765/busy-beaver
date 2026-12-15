@@ -1,6 +1,30 @@
 # BB9/: 9 states, 2 symbols
 
-## Current entry: Q9
+## Current entry | G12-9
+
+    1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD
+
+A [G12](../BB7/verify_g12/) extension that changes A1 and redirects E0 to a two-state countdown.
+It halts from the blank tape on H0. The final `1RZ` adds one step and one to the score.
+
+    f_(ω+1)(f_9(f_9(100))) < σ < t               (explicit_nine)
+    f_(ω+1)(b) < σ < t < f_(ω+1)(b + 1)         (exact_countdown)
+    graham(b + 1) < σ < t < graham(b + 2)        (exact_countdown)
+    σ mod 10^12 = 152938062305                    (exact_countdown)
+
+Here b is [`rounds`](verify_g12/G12/ZStart.v), with f_10(2) < b < f_10(3)
+([`level_ten`](verify_g12/G12/ZCeiling.v)).
+
+- The [write-up](1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md) explains how the machine builds and consumes the counter.
+- [`verify_g12/`](verify_g12/) has the proofs and rebuild instructions.
+  Read [`exact_countdown`](verify_g12/G12/ZNine.v) and [`explicit_nine`](verify_g12/G12/ZCeiling.v).
+  The [assumptions check](verify_g12/Probe/Statements.v) covers eleven theorems.
+- [`both_records`](verify_g12/Compare/Faster.v) proves that Q9's score and its time through the final step
+  are both smaller than the score of G12-9.
+
+Found in this project, 2026-12-15.
+
+## Previous entry | Q9
 
     1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ
 
@@ -14,9 +38,9 @@ and no axioms:
     graham(64) < σ                      (q9_score_graham64: Graham's number)
     graham(3↑↑↑3) < σ                   (q9_score_graham333)
 
-No upper bound is proved. Q9's proved bound is f_(ω+1)-level, far above h003's f_ω⁷(12), the previous entry, but
-there is no Coq comparison of the two scores, since h003 has no proved upper bound. Q9 does not beat the 10-state n1
-([`../BB10/`](../BB10/)), whose proved bound f_(ω+1)((3T − 13)/7 − 2), T = 2↑^37 3, is larger.
+The new [comparison with G12-9](verify_g12/Compare/Faster.v) gives upper bounds on Q9's score and time.
+Q9's original lower bound exceeds h003's proved lower bound. There is no Coq comparison of the two scores,
+since h003 has no proved upper bound.
 
 - [`1RC1RA_..._1LG0LI_1LH1RZ.md`](1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md): the write-up
   (block encoding, local rules, epochs, the 3-adic descent that makes it halt after N1 + 3 rebuilds, the score,
@@ -31,8 +55,7 @@ redirected (`0LH`) into two new states H and I.
 
 ## Superseded entries and proof bases
 
-These stay in place: h003 is the previous entry, C7, f3_0RC and C04 are proof bases of h003 (and C04 of M8), and fw2's
-files are reused by C04's tree.
+C7, f3_0RC and C04 are proof bases of h003. C04 also underlies M8, and its proof reuses files from fw2.
 
 | machine | entry | superseded by | why its files remain |
 |---|---|---|---|
