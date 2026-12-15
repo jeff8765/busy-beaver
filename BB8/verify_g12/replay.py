@@ -35,6 +35,8 @@ def source_path(here, busy, name):
     lib, filename = name.split('/')
     if here.name == 'comparison' and here.parent.name == 'verify_split' and not (here / name).is_file():
         here = here.parent
+    if here.name == 'verify_detour' and lib in ('BB8', 'G12', 'GCert', 'Split', 'SplitCert'):
+        here = here.parent / 'verify_split'
     if here.name == 'verify_split' and lib in ('BB8', 'G12', 'GCert'):
         here = here.parent / 'verify_g12'
     if here.name == 'verify_relay' and lib in ('BB9', 'G12', 'GCert', 'Bank'):
