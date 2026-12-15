@@ -1,6 +1,27 @@
 # BB8/: 8 states, 2 symbols
 
-## Current entry | G12-8S
+## Current time entry | G12-8D
+
+    1RB1RH_1RC0LB_1LD1LB_1RF0RE_1RZ1LF_0LC0RG_0RH1RD_1RA1RG
+
+G12-8D has the same score σ as G12-8S. Its running time u is over 10.5% longer
+than the time t of G12-8S, including the final step in both cases.
+
+    f_(ω+1)(172) < σ < t < u < f_(ω+1)(173)
+    graham(173) < σ < t < u < graham(174)
+    21t + 2σ + 15 ≤ 19u
+    σ mod 10^12 = 297662721693
+
+- The [write-up](1RB1RH_1RC0LB_1LD1LB_1RF0RE_1RZ1LF_0LC0RG_0RH1RD_1RA1RG.md) gives the four changed slots in common labels and explains how one old step becomes three.
+- [`detour_link` and `detour_result`](verify_detour/Detour/DResult.v) compare the printed tables from a blank tape.
+  G12-8D halts on E0. Its last `1RZ` restores the one erased on the preceding step.
+- [`verify_detour/`](verify_detour/) gives the Coq proof and rebuild instructions. The CI job `bb8-detour`
+  checks [seven statements](verify_detour/Probe/Statements.v).
+
+Jeff Ketchersid found G12 and directed the search. OpenAI Codex (GPT-6) found and analysed
+G12-8D and wrote its Coq proof on 2026-12-15.
+
+## Joint score entry | G12-8S
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ
 
