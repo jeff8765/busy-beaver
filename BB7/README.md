@@ -1,5 +1,60 @@
 # BB7/: 7 states, 2 symbols
 
+## Iterated Ackermann halters
+
+These **13 BB(7) machines** are the $\omega+1$-level halters documented
+in this project. Each row gives a strict lower bound on **both** the final
+number of ones $\sigma$ and the running time $N$ from a blank tape.
+
+$
+f_{\omega+1}(k) = f_\omega^{(k)}(k) < \sigma \le N.
+$
+
+The [comparison](LEVELS.md) explains the common scale, including the
+on-paper conversions of Kropitz’s and Hokanson’s bounds. The last
+column links to the Rocq theorem for the underlying result where available.
+**On paper** for 0LE means a mathematical argument with executable
+checks. The rows are ordered by score, with ties kept together.
+
+| Machine | $k$ | Standard table | Write-up | Rocq proof |
+|---|---:|---|---|---|
+| G12 E | 30 | `1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RZ0RF_0RG1RD_1RA1RF` | [G12](verify_g12/README.md#how-the-four-long-runs-reach-the-halt) | [four_starts](verify_g12/G12/GFour.v) |
+| G12 B | 30 | `0RB1RC_1RD1RA_1RE0LF_1RG1RB_1RZ0RA_1LC1LG_1RF0LG` | [G12](verify_g12/README.md#how-the-four-long-runs-reach-the-halt) | [four_starts](verify_g12/G12/GFour.v) |
+| G12 C | 30 | `1RB1RG_1RC1RA_1RD0LC_1LE1LC_1RF0LD_1RZ0RG_0RA1RE` | [G12](verify_g12/README.md#how-the-four-long-runs-reach-the-halt) | [four_starts](verify_g12/G12/GFour.v) |
+| G12 F | 30 | `1RB1RG_1LC0RA_1RZ0LD_0LE1LB_1LF1LD_1LG1LE_1LA0RG` | [G12](verify_g12/README.md#how-the-four-long-runs-reach-the-halt) | [four_starts](verify_g12/G12/GFour.v) |
+| 0LE E | 7 | `1RB0RA_1RC0LB_1LD1LB_1RE0LC_1RZ0RF_0RG1RD_1RA1RF` | [0LE](0LE/README.md) · [checks](0LE/le.py) | On paper |
+| 0LE B | 7 | `0RB1RC_1RD1RA_1RE0LF_1RG0RD_1RZ0RA_1LC1LG_1RF0LG` | [0LE](0LE/README.md) · [checks](0LE/le.py) | On paper |
+| 0LE C | 7 | `1RB1RG_1RC0RB_1RD0LC_1LE1LC_1RF0LD_1RZ0RG_0RA1RE` | [0LE](0LE/README.md) · [checks](0LE/le.py) | On paper |
+| 0LE F | 5 | `1RB1RG_1LC0RA_1RZ0LD_0LE1LB_1LF1LD_1LG0LF_1LA0RG` | [0LE](0LE/README.md) · [checks](0LE/le.py) | On paper |
+| Hokanson G | 4 | `0RB0LB_1RC0LE_1RD1RF_1LB1LE_1RA0LD_1RG1RZ_1RE1RF` | [Hokanson](hokanson/README.md) | [stronger](hokanson/coq/HBoost.v) |
+| Hokanson A | 4 | `1RB0LD_1RC1RE_1LA1LD_1RG0LC_1RF1RZ_1RD1RE_0RA0LA` | [Hokanson](hokanson/README.md) | [stronger](hokanson/coq/HBoost.v) |
+| K1 | 3 | `1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB` | [Kropitz](1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | [k1_fgh](kropitz/KStatement.v) |
+| K3 | 3 | `1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1RA1RZ_0LC1RB` | [Kropitz](1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | [k3_fgh](kropitz/KStatement3.v) |
+| K2 | 3 | `1RB0LC_1LC1RA_1RE0LD_0RB0LG_0RF0RC_1LA1RZ_0LC1RB` | [Kropitz](1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | [k2_fgh](kropitz/KStatement2.v) |
+
+The letter after a family name is the starting state on the graph in
+its write-up. Every displayed string has already been renamed to start
+in A. The strings use `1RZ` for the final write. Stopping just before
+it removes one step and, for G12 and 0LE, one final one. All strict
+lower bounds hold either way.
+
+* **G12** and **0LE** each have a tie in time and score between E and B.
+  In each family C takes one fewer step for the same score. G12 F
+  leaves three fewer ones. [0LE F](0LE/README.md#the-f-entry)
+  is a full two integer inputs lower than the other 0LE starts.
+* **Hokanson** G takes one extra step and leaves the same score as A.
+  The [other three halters](hokanson/README.md#other-starts-and-their-proofs)
+  on this graph finish without a large rebuild.
+* **Kropitz** K1 and K3 tie in score. K2 leaves one fewer one.
+  [Theorem `eight`](hokanson/coq/HBridge.v) compares all five
+  Hokanson halters with all three Kropitz machines.
+
+The [BB(7) history](https://wiki.bbchallenge.org/wiki/BB%287%29#Top_Halters)
+credits Jeff Ketchersid for G12, Silas Hokanson for the two December
+predecessors and Pavel Kropitz for K1–K3. The four 0LE starts came
+from the follow-up search around G12. This is an index of the results
+covered here. Whether a larger seven-state machine exists remains open.
+
 ## G12 and the seven choices of starting state
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RZ0RF_0RG1RD_1RA1RF

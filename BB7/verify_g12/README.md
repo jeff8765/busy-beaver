@@ -69,6 +69,54 @@ The same $n$, $m$ and $N$ are used throughout, with $N$ greater than `deeper_bou
 [The E, B and C runs](G12/GJoin.v) reach the same tape and corresponding states after six, six and five steps, respectively.
 [Theorem `returning_forever`](G12/GForever.v) covers the normalized G table.
 
+## How the four long runs reach the halt
+
+In the common orientation, write `X = 10`, `Y = 00`, `Z = 110`,
+`P = XZ` and `W = ZZ`. These letters stand for bit strings.
+The first useful common tape has the following form, with the head in
+state F on the blank immediately to the right.
+
+```text
+P^p X YY X² (Y X⁴)^5 YY X^12
+```
+
+| Start | Steps | p |
+|:---:|---:|---:|
+| E, B | 2,019 | 3 |
+| C | 2,018 | 3 |
+| F | 1,912 | 2 |
+
+The first three starts now share a computation. F has one fewer P.
+The [counter transfers](../TRANSFERS.md) turn the alternating blocks at
+the right into a list of exponents. Crossing that list can apply a
+function whose level depends on the number of entries. A fold
+moves a block from the front of this list to the left word, exposing
+a previously computed exponent. Later passes turn that exponent
+into a new list length. This is how one diagonal application can
+supply the level for the next.
+
+After 57 folds, the [two paths](G12/GShared.v) reach the same counters
+and still differ by one P. The [terminal word](G12/GJointEnd.v) has the form
+
+```text
+P^p X YY ZZ X^u Z X^v Z P^k D(h,S,r)
+D(h,S,r) = X^h W X^s₁ W … X^sⱼ W X^r
+```
+
+Here p is now 13 for E, B and C and 12 for F. The other parameters
+agree. Turning on blank adds a one. The return in B crosses the
+counter blocks without changing their number of ones. At `X YY ZZ`,
+the last twelve bits to inspect are `100000110110`. Starting in B on
+the last bit, [seven moves](G12/GTerminal.v) give `100001101110`
+with A reading the zero at index four, counting from zero.
+This is the missing rule. The final `1RZ` adds one more one.
+The large counters survive, and the extra P contributes exactly
+three ones.
+
+Compare [0LE](../0LE/README.md), which changes only the instruction
+at E reading one. The same counter transfers apply there, but the
+left end changes the route to the halt.
+
 ## Rebuild from source
 
 Use Coq 8.20.1 and Python 3.11 or later. Put `coqc` and `coqchk` on PATH in the same directory or set `COQBIN` to that directory.
