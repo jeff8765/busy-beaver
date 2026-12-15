@@ -95,7 +95,8 @@ moves and 180 finite carry examples. [verify.py](verify.py) builds
 the full proofs from source in a fresh directory, including the shared
 [BB7 library](../verify/) and [Kropitz modules](../kropitz/).
 It checks the assumption reports and calls the kernel checker on
-three roots. The expected last line is
+three roots. That pass uses `-bytecode-compiler yes`, so like `coqc`
+it trusts the `vm_compute` machine. The expected last line is
 
 ```text
 PASS 82 sources, 12 closed checks, coqchk H7.HBridge H7.HBoost H7.HSeven

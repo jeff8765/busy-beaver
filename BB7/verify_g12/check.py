@@ -151,7 +151,9 @@ def verify(files, parent, coqc, gate=lambda: None):
     gate()
     start = time.monotonic()
     with (logs/'coqchk.log').open('wb') as transcript:
-        chk = subprocess.run([coqchk, *load, OBJECT], cwd=work, env=env, creationflags=FLAGS,
+        # coqchk leaves the vm_compute machine off by default, which is much slower here.
+        chk = subprocess.run([coqchk, '-bytecode-compiler', 'yes', *load, OBJECT],
+                             cwd=work, env=env, creationflags=FLAGS,
                              stdout=transcript, stderr=subprocess.STDOUT, timeout=14400)
     say(f'coqchk exit {chk.returncode} seconds {time.monotonic()-start:.2f}')
     need(chk.returncode == 0, 'Kernel check failed. See logs/coqchk.log.')

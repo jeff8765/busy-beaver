@@ -110,7 +110,8 @@ def replay(busy, parent):
                  f'Unexpected assumptions in {module}\n{log[-2500:]}')
             checks += len(expected)
     need(checks == 12, 'Expected 12 closed assumption checks')
-    run('coqchk', [coqchk, '-silent', *flags, *ROOTS])
+    # coqchk leaves the vm_compute machine off by default.
+    run('coqchk', [coqchk, '-silent', '-bytecode-compiler', 'yes', *flags, *ROOTS])
     for path, original in sources.items():
         need(path.read_bytes() == original, f'Modified source {path}')
     print(f'PASS {len(sources)} sources, {checks} closed checks, coqchk {" ".join(ROOTS)}')
