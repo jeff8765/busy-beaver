@@ -1,6 +1,31 @@
 # BB9/: 9 states, 2 symbols
 
-## Current entry | G12-9
+## Current entry | G12-9B
+
+    1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF
+
+This machine writes a row of five-bit blocks and consumes one per round.
+Each round takes a lower bound x to at least f_ω(x). With K = f_ω(f_ω(f_ω(36))),
+
+    f_(ω+1)(K) < σ < t        (bank_result)
+    graham(K + 1) < σ         (bank_graham)
+
+The machine starts in A on a blank tape. H0 is `1RZ` and adds one step and one to the score.
+
+- The [write-up](1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF.md) explains the six preparatory folds and the countdown.
+  [`verify_bank/`](verify_bank/) has the Coq sources and rebuild commands.
+- [`bank_explicit`](verify_bank/Bank/BFinish.v) expands the hierarchy bound.
+  [`compare_countdowns`](verify_bank/Bank/BCompare.v) places G12-9's entire time below G12-9B's score.
+- [`compare_r4`](verify_bank/R4/RLink.v) proves the same strict comparison for
+  [maxilism's December R4_1](https://wiki.bbchallenge.org/wiki/Champions), including the last step.
+  The [R4_1 table](verify_bank/R4/RTicks.v) differs from Q9 at B0, C1, D1 and H1.
+
+Jeff Ketchersid found [G12](../BB7/verify_g12/), proved above f_(ω+1)(30), and directed this search.
+In the working labels of G12's sweep proof, G12-9B changes B1 from `1LD` to `1LH` and E1 from `1LC` to `1LI`.
+It adds H = `1LA1RF` and I = `1RB1LF` and starts in I. OpenAI Codex (GPT-6) found and analysed
+the new machine and wrote the Coq proof and comparisons on 2026-12-15.
+
+## Superseded entry | G12-9
 
     1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD
 
@@ -24,7 +49,7 @@ Here b is [`rounds`](verify_g12/G12/ZStart.v), with f_10(2) < b < f_10(3)
 
 Found in this project, 2026-12-15.
 
-## Previous entry | Q9
+## Superseded entry | Q9
 
     1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ
 
@@ -38,7 +63,7 @@ and no axioms:
     graham(64) < σ                      (q9_score_graham64: Graham's number)
     graham(3↑↑↑3) < σ                   (q9_score_graham333)
 
-The new [comparison with G12-9](verify_g12/Compare/Faster.v) gives upper bounds on Q9's score and time.
+The [comparison with G12-9](verify_g12/Compare/Faster.v) gives upper bounds on Q9's score and time.
 Q9's original lower bound exceeds h003's proved lower bound. There is no Coq comparison of the two scores,
 since h003 has no proved upper bound.
 
