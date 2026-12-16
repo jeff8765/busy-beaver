@@ -51,6 +51,10 @@ notebook: only what is proved here counts.
 | [**BB(7,4)**](#bb74) | [write-up](BB74/3RD1LE2RA1LF_0LE2LE2RB2RD_1RF1RC2RB0LB_0RC0LD3RC2RA_1RC2LE1LG2RF_0LA0LD3LG1RZ_1LD2RA2LG0RB.md) | f_(ω+3)(21) < σ | loader3229 | 2026&#8209;11&#8209;29 |
 | [**BB(3,5)**](#bb35) | [write-up](BB35/1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC.md) | f_ω(2↑^15 5) < σ | Racheline | 2026&#8209;11&#8209;29 |
 
+| Additional result | machine | on-paper bound | found by | added |
+|---|---|---|---|---|
+| [BB(8)](#u166) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
+
 Each row label links to the entry's record under [Entry details](#entry-details): the machine string, the full
 statement, the theorem names, how it is checked and the credit. The machine name links to its write-up. σ and N
 are defined in the [notes](#notes).
@@ -132,6 +136,22 @@ G12-8S finishes with more ones than the following direct extension takes steps, 
 
 The earlier entry [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md) has σ < f_(ω+1)(4) by [`m8_coarse`](BB8/verify_m8/Statement.v).
 [`december_records`](BB8/verify_g12/Roro/Compare.v) also places the entire time of roromachine14's December machine below G12-8's score.
+
+##### U166
+
+[Write-up](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) · [Coq and finite replay](BB8/verify_u166/)
+
+~~~text
+0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
+~~~
+
+- **On paper** — f_(ω+1)⁵(273) < σ < t, counting the write and move into Z. The superscript counts iterations.
+  The [four-round argument](BB8/verify_u166/proof/PROOF.md) combines exact Python replay with a written induction.
+- **Proved in Coq** — [`same_tape` and `exact_transfer`](BB8/verify_u166/Four/More.v) show that U166 halts
+  exactly when W205 does, two steps later with the same final tape relative to the head.
+  The bound theorem `four_stage_u166` assumes [`middle`](BB8/verify_u166/Four/Finish.v).
+- **Found and analysed** by Jeff Ketchersid and Codex (GPT-6), 2026-12-16. W205 changes E0 and H0 in G12-8.
+  Starting W205 in E gives U166. The [credits](BB8/verify_u166/CREDITS.md) describe maxilism's return method and the adapted code.
 
 #### BB(9)
 
