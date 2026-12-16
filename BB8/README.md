@@ -23,6 +23,23 @@ GPT 6.3 Astra. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions
 It already has the F1 redirect and the state H, with `1LD` at E0. We tried all 32 running transitions at E0,
 and `0LC` gave G12-8S. The bounds above are for G12-8S only.
 
+## On paper | U166
+
+    0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
+
+The [write-up](0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) gives the score and time bound
+**f_(ω+1)⁵(273) < σ < t** on paper. This means five iterations.
+All eight states are reached. The halt B1 writes a one and moves right, and that last step counts.
+
+- [`exact_transfer`](verify_u166/Four/More.v) proves in Coq that this start adds exactly two steps to any
+  halting run of W205, preserves the score, and halts only if W205 does.
+- [`four_stage_u166`](verify_u166/Four/More.v) proves the bound assuming the middle of W211's run.
+  The [paper argument](verify_u166/proof/PROOF.md) supplies it. [Rebuild both checks](verify_u166/).
+
+Jeff Ketchersid and Codex (GPT-6), 2026-12-16. W205 changes G12-8's E0 to `0RH` and H0 to `0LF`.
+U166 starts W205 in E. The direct extension below has t < f_(ω+1)(98).
+See [sources and credit](verify_u166/CREDITS.md) for the earlier return proof and adapted code.
+
 ## Direct extension | G12-8
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_0LD1RZ
