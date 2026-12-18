@@ -5,6 +5,13 @@ with OpenAI Codex (GPT-6). W205 and W211 were open cases from a search of G12 va
 Checking other blank start states gave U166. The [machine write-up](../0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md)
 identifies the changed instructions and compares the bounds.
 
+OpenAI Codex (GPT-6), working on the U166 and W208-I proofs in parallel, wrote the Coq return induction,
+the tape and arithmetic certificate checkers, the modular calculations and the exact visit comparison.
+The proofs share [the word, pulse and switch lemmas](../../BB9/verify_w208/Return/),
+[the checker and induction](Round/), and [the growth and cancellation lemmas](Repair/).
+The two certificates in [hints](hints/) describe the first change of return and the final exit.
+Six more come from [W208-I](../../BB9/verify_w208/hints/).
+
 ## Earlier machines and proofs
 
 * Jeff Ketchersid's [G12](../../BB7/verify_g12/) has seven states and score above f_(ω+1)(30).

@@ -20,7 +20,7 @@ $$
 
 Both machines have the same four rounds. In each, a repeating tape calculation makes a level grow at least as fast as $\Omega$ at every return. The numbers of folds in the four returns are **55, 46, 46, 95**. The first count of returns is already at least $\Delta(273)$. At the end of each of the first three rounds the machine restarts with a new count at least as large as the level reached in the previous round. Each count therefore provides one more iteration of $\Delta$. After the fourth round a different finite calculation reaches H1.
 
-Run [verify.py](verify.py) with Python 3.10 or newer and with assertions enabled. Its finite claims are connected by the inductions below. The Coq theorem [conditional_pair](../Four/Finish.v) makes the middle of the run an explicit premise. This document and the finite replay supply that premise. The [credits](../CREDITS.md) describe the sources, particularly the original G12 analysis and maxilism’s return proof.
+Run [verify.py](verify.py) with Python 3.10 or newer and with assertions enabled. Its finite claims are connected by the inductions below. The Coq theorem [**middle_closed**](../FourExtra/U166.v) proves the premise of [**conditional_pair**](../Four/Finish.v) from the machine steps and a symbolic induction on the number of returns. [**three_machines**](../FourExtra/U166.v) gives the score bound and the strict time comparisons, including the U166 start. The Python replay below is a separate check. The [credits](../CREDITS.md) describe the sources, particularly the original G12 analysis and maxilism’s return proof.
 
 ## 1. Entry and the counter representation
 

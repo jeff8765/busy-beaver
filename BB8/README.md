@@ -1,6 +1,27 @@
 # BB8/: 8 states, 2 symbols
 
-## Current entry | G12-8S
+## Current entry | U166
+
+    0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
+
+    f_(ω+1)⁵(273) < σ < t
+
+The [write-up](0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) explains the five iterations.
+The machine visits all eight states in its first seven steps. The final B1 writes a one and moves right.
+The score σ counts ones after that write, and t counts the move.
+
+- [**five_iterates** and **three_machines**](verify_u166/FourExtra/U166.v) prove the bound from blank.
+  W211, W205 and U166 all give the same score. U166 takes exactly two steps more than W205.
+- [**middle_closed**](verify_u166/FourExtra/U166.v) proves the four return witnesses and their machine paths.
+  [**exact_times**](verify_u166/FourExtra/U166.v) gives the number of extra steps in terms of those returns.
+- [Rebuild the Coq proof](verify_u166/) or follow the [written argument](verify_u166/proof/PROOF.md).
+  The [G12-8S upper bound](verify_split/Split/UResult.v) on time is smaller than the lower bound on U166's score.
+
+Jeff Ketchersid and OpenAI Codex (GPT-6), December 2026. W205 changes G12-8's E0 to **0RH** and H0 to **0LF**.
+U166 starts W205 in E. The direct extension below has t < f_(ω+1)(98).
+See [sources and credit](verify_u166/CREDITS.md) for the earlier return proof and adapted code.
+
+## Earlier entry | G12-8S
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ
 
@@ -22,23 +43,6 @@ Found in this project, 2026-12-15, by changing one transition of the December 20
 GPT 6.3 Astra. The [Champions table](https://wiki.bbchallenge.org/wiki/Champions) lists that machine with the bound f_(ω+1)(71).
 It already has the F1 redirect and the state H, with `1LD` at E0. We tried all 32 running transitions at E0,
 and `0LC` gave G12-8S. The bounds above are for G12-8S only.
-
-## On paper | U166
-
-    0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
-
-The [write-up](0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) gives the score and time bound
-**f_(ω+1)⁵(273) < σ < t** on paper. This means five iterations.
-All eight states are reached. The halt B1 writes a one and moves right, and that last step counts.
-
-- [`exact_transfer`](verify_u166/Four/More.v) proves in Coq that this start adds exactly two steps to any
-  halting run of W205, preserves the score, and halts only if W205 does.
-- [`four_stage_u166`](verify_u166/Four/More.v) proves the bound assuming the middle of W211's run.
-  The [paper argument](verify_u166/proof/PROOF.md) supplies it. [Rebuild both checks](verify_u166/).
-
-Jeff Ketchersid and Codex (GPT-6), 2026-12-16. W205 changes G12-8's E0 to `0RH` and H0 to `0LF`.
-U166 starts W205 in E. The direct extension below has t < f_(ω+1)(98).
-See [sources and credit](verify_u166/CREDITS.md) for the earlier return proof and adapted code.
 
 ## Direct extension | G12-8
 

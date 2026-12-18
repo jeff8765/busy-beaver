@@ -1,6 +1,43 @@
 # BB9/: 9 states, 2 symbols
 
-## Current entry | G12-9B
+## Current entry | W208-I and three relatives
+
+~~~text
+W208-I  1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ
+Ones    1RB0LE_1RC0RG_1RD0RA_1LC1RZ_1LA1LF_1RE0LF_0RH1RA_1RI1RG_1RF1RH
+Equal   1RB0LF_0RC0RG_1LB1RD_0LE1RZ_1RF0LE_1LA1LE_0RH1RA_1RI1RG_1RE1RH
+Time    1RB0LG_0RC0RH_1LB0RD_1LE1RZ_1RF1RI_1RG0LF_1LA1LF_0RI1RA_1RE1RH
+~~~
+
+All four halt from a blank tape with **f_(ω+1)⁶(273) < σ < t**, counting the final write and step.
+W208-I replaces [G12](../BB7/verify_g12/)'s E0 halt with a test of the next two cells.
+The first test of **01** after a sequence of **00** tests occurs on the fifth switch.
+The final **1RZ** writes one on one for each machine.
+
+Let T and S be the time and score of W208-I and k the number of successful tests.
+Then k ≥ f_(ω+1)⁵(273).
+
+| Machine | Time | Score |
+| --- | ---: | ---: |
+| W208-I | T | S |
+| Ones | T + 4 | S + 1 |
+| Equal | T + 2k + 8 | S |
+| Time | T + 4k + 10 | S − 1 |
+
+- [`w208_and_relatives` and `order_of_runs`](verify_w208/Cross/Complete.v) give the exact formulas and order.
+  Time runs longest, and Ones leaves the most ones.
+- [`nine_state_bound`](verify_w208/Cross/Complete.v) gives the bound for every table.
+  `BB9_lower` also proves it for any common upper bound on the BusyCoq step counts.
+- The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) describes the common computation.
+  [Verification](verify_w208/) gives the Coq build and an independent Python replay.
+
+[`stronger_than_bank_target`](verify_w208/Cross/Complete.v) proves that the new lower bound
+exceeds G12-9B's f_(ω+1)(f_ω³(36)). Comparing the actual times and scores remains open.
+
+Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found and analysed the machines
+and wrote the proofs. [Credits](verify_w208/CREDITS.md) include the proof bases.
+
+## Superseded entry | G12-9B
 
     1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF
 
