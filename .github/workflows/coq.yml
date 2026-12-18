@@ -91,7 +91,7 @@ jobs:
               - '{BB9/verify_w208/**,BB9/verify_g12/BB9/**,BB8/verify_u166/**,BB8/verify_g12/replay.py,BB8/verify_g12/G12/**,BB8/verify_g12/GCert/**,BB7/verify_g12/G12/**,BB7/verify_g12/GCert/**}'
               - '!**/*.md'
             bb8-u166:
-              - '{BB8/verify_u166/**,BB8/verify_g12/replay.py,BB8/verify_g12/BB8/**,BB8/verify_g12/G12/**,BB8/verify_g12/GCert/**,BB7/verify_g12/G12/**,BB7/verify_g12/GCert/**}'
+              - '{BB8/verify_u166/**,BB9/verify_w208/Return/**,BB9/verify_w208/hints/**,BB9/verify_w208/certificates.py,BB8/verify_g12/replay.py,BB8/verify_g12/BB8/**,BB8/verify_g12/G12/**,BB8/verify_g12/GCert/**,BB7/verify_g12/G12/**,BB7/verify_g12/GCert/**}'
               - '!**/*.md'
             bb8:
               - 'BB8/**'
@@ -1606,7 +1606,7 @@ jobs:
           git clone https://github.com/meithecatte/busycoq.git "$RUNNER_TEMP/busycoq"
           git -C "$RUNNER_TEMP/busycoq" checkout --detach "$BUSYCOQ_COMMIT"
 
-      - name: Check the U166 transfer and conditional bound in Coq
+      - name: Check the four U166 rounds, score and running time in Coq
         working-directory: BB8/verify_u166
         run: |
           python3 -I -B check.py --busy "$RUNNER_TEMP/busycoq/verify" --out "$RUNNER_TEMP/u166" || {

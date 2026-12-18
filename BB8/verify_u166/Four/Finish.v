@@ -1,5 +1,5 @@
-(** The explicit premise middle is discharged by the finite checks and
-    the written induction. There are no admitted lemmas. *)
+(** The four arithmetic witnesses and the intervening machine steps
+    are proved together in FourExtra.U166.middle_closed. *)
 From Four Require Import Growth4 Terminal.
 Set Default Goal Selector "!".
 Open Scope nat_scope.

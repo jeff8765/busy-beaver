@@ -8,17 +8,17 @@ Start in A on zeros. The score $\sigma$ counts ones after the final write. The t
 U166 visits A through H in that order on steps 0 through 7. The first instruction writes a zero.
 The only halt is **B1**, which writes a one on a one and moves right.
 
-**On paper, with exact finite replay,** the score and time satisfy
+The Coq theorem [**five_iterates**](verify_u166/FourExtra/U166.v) gives
 $$
   f_{\omega+1}^{\,5}(273) < \sigma < t .
 $$
 The exponent means five iterations. We use $f_0(x)=x+1$, $f_{i+1}(x)=f_i^x(x)$,
 $f_\omega(x)=f_x(x)$ and $f_{\omega+1}(x)=f_\omega^x(x)$.
 
-**Proved in Coq**, U166 halts if and only if W205 does. On halting, it takes exactly two more steps
-and leaves the same final tape relative to the head. This result is independent of the growth argument.
-The [Coq bound](verify_u166/Four/More.v) has an explicit [middle premise](verify_u166/Four/Finish.v).
-The [written induction and Python replay](verify_u166/proof/PROOF.md) supply that part of the proof.
+[**three_machines**](verify_u166/FourExtra/U166.v) proves that all three machines halt from blank,
+with the same score and with $t_{211}<t_{205}<t_{166}$.
+[**middle_closed**](verify_u166/FourExtra/U166.v) establishes the machine path and growth witnesses for the four rounds.
+The [written induction and Python replay](verify_u166/proof/PROOF.md) give a second way to follow the calculation.
 
 ## Where the two steps come from
 
@@ -41,7 +41,7 @@ The A start of W205 takes six steps to reach that same configuration up to trans
 In U166 the corresponding state is G. The rest of both runs agrees step for step under the permutation.
 [Four/More.v](verify_u166/Four/More.v) checks the eight-step join, all sixteen slots, the permutation on every tape,
 and both directions of the time comparison. The ordinary A start of W205 gives a machine beginning with
-**1RB** and the same score bound on paper.
+**1RB** and the same score bound.
 
 ## Why there are five iterations
 
@@ -63,7 +63,8 @@ This gives one further application of $f_{\omega+1}$ per round.
 The last height is below the final score. See the [four-round argument](verify_u166/proof/PROOF.md)
 for the arithmetic and the [verification guide](verify_u166/README.md) for the precise scope of the checks.
 
-Writing $N_i$ for the number of ordinary returns in round $i$, the visits recorded in the replay give
+Write $N_i$ for the number of ordinary returns in round $i$.
+[**exact_times**](verify_u166/FourExtra/U166.v) proves the [visit formula](verify_u166/FourExtra/Counts.v)
 $$
  t_{166}=t_{205}+2=t_{211}+2(4N_1+2N_2+2N_3+N_4+176).
 $$
@@ -76,7 +77,8 @@ Jeff Ketchersid and OpenAI Codex (GPT-6), December 2026. The search varied the d
 In that table change E0 from **1RH** to **0RH** and H0 from **0LD** to **0LF** to get W205.
 Changing just the start gives U166. The earlier direct extension has a Coq upper bound of $f_{\omega+1}(98)$ on time.
 The [G12-8S proof](verify_split/Split/UResult.v) gives $t_{8S}<f_{\omega+1}(173)$.
-Both upper bounds are below the on-paper lower bound on U166's score, by monotonicity.
+[**prior_ceiling**](verify_u166/FourExtra/U166.v) checks that $f_{\omega+1}(173)\le f_{\omega+1}^{\,5}(273)$.
+U166 therefore finishes with more ones than either earlier machine takes steps.
 
 The proof uses [maxilism's return method](https://github.com/maxilism/busy-beaver-research/tree/b7bb428532b01a91bcb054c0b6bf03d83a3b157b/support/verification/bb-x-2/g12-return).
 See [credits and licenses](verify_u166/CREDITS.md) for the sources, including earlier G12 work.

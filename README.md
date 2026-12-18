@@ -19,7 +19,7 @@ notebook: only what is proved here counts.
 | | machine | proved bound (Coq) | found by | added |
 |---|---|---|---|---|
 | [**BB(7)**](#bb7) | [G12](BB7/verify_g12/README.md) | f_(ω+1)(30) < σ | Ketchersid | 2026&#8209;12&#8209;15 |
-| [**BB(8)**](#bb8) | [G12-8S](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) | f_(ω+1)(172) < σ < t < f_(ω+1)(173) | this project, from a machine of ctpoyo and GPT 6.3 Astra | 2026&#8209;12&#8209;15 |
+| [**BB(8)**](#bb8) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
 | [**BB(9)**](#bb9) | [G12-9B](BB9/1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF.md) | f_(ω+1)(f_ω³(36)) < σ < t | this project, from Jeff Ketchersid’s G12 | 2026&#8209;12&#8209;15 |
 | [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
 | [**BB(11)**](#bb11) | [C4](BB11/1RB1RH_1RC0LD_1LD1RJ_1LE1LB_1LF1LE_1RG0LE_1RA1RG_0LI1LF_0RC1LI_1RK0RG_1RZ0LB.md) | f_(ω+2)(f_(ω+2)(f_5(34))) < N | this project | 2026&#8209;11&#8209;13 |
@@ -53,7 +53,6 @@ notebook: only what is proved here counts.
 
 | Additional result | machine | on-paper bound | found by | added |
 |---|---|---|---|---|
-| [BB(8)](#u166) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
 | [BB(9)](#w208-i) | [W208-I](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) | f_(ω+1)⁶(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;17 |
 
 Each row label links to the entry's record under [Entry details](#entry-details): the machine string, the full
@@ -104,6 +103,27 @@ Previous entry, now beaten by K1 (`k1_beats_champ231`): **champ_231** · [write-
 
 #### BB(8)
 
+##### U166
+
+[Write-up](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) · [Coq proof and replay](BB8/verify_u166/)
+
+~~~text
+0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
+~~~
+
+- **Proved in Coq** — f_(ω+1)⁵(273) < σ < t from blank, including the final write and step on B1.
+  The superscript counts iterations. The score exceeds the upper bound f_(ω+1)(173) on G12-8S's time.
+- [**five_iterates** and **three_machines**](BB8/verify_u166/FourExtra/U166.v) give the score and time bounds.
+  W211, W205 and U166 finish with the same score in strictly increasing time order.
+  [**exact_times**](BB8/verify_u166/FourExtra/U166.v) counts the extra steps from the four return counts.
+- **Verification** — [rebuild and check 27 closed statements](BB8/verify_u166/).
+  The [four-round argument](BB8/verify_u166/proof/PROOF.md) also has a separate Python replay.
+- Jeff Ketchersid and OpenAI Codex (GPT-6) found and analysed U166, added 2026-12-16.
+  W205 changes G12-8's E0 to **0RH** and H0 to **0LF**. Starting W205 in E gives U166.
+  [Credits](BB8/verify_u166/CREDITS.md) cover the Coq proof and maxilism's return method.
+
+##### Earlier eight-state entries
+
 **G12-8S** · [write-up](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md) · [G12](BB7/verify_g12/) with F1 redirected to a new state H and E0 changed to `0LC`
 
 ```
@@ -137,22 +157,6 @@ G12-8S finishes with more ones than the following direct extension takes steps, 
 
 The earlier entry [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md) has σ < f_(ω+1)(4) by [`m8_coarse`](BB8/verify_m8/Statement.v).
 [`december_records`](BB8/verify_g12/Roro/Compare.v) also places the entire time of roromachine14's December machine below G12-8's score.
-
-##### U166
-
-[Write-up](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) · [Coq and finite replay](BB8/verify_u166/)
-
-~~~text
-0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG
-~~~
-
-- **On paper** — f_(ω+1)⁵(273) < σ < t, counting the write and move into Z. The superscript counts iterations.
-  The [four-round argument](BB8/verify_u166/proof/PROOF.md) combines exact Python replay with a written induction.
-- **Proved in Coq** — [`same_tape` and `exact_transfer`](BB8/verify_u166/Four/More.v) show that U166 halts
-  exactly when W205 does, two steps later with the same final tape relative to the head.
-  The bound theorem `four_stage_u166` assumes [`middle`](BB8/verify_u166/Four/Finish.v).
-- **Found and analysed** by Jeff Ketchersid and Codex (GPT-6), 2026-12-16. W205 changes E0 and H0 in G12-8.
-  Starting W205 in E gives U166. The [credits](BB8/verify_u166/CREDITS.md) describe maxilism's return method and the adapted code.
 
 #### BB(9)
 
@@ -601,7 +605,7 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 ### Notes
 
 - For G12-8, G12-8S, G12-9 and G12-9B, t counts steps through the literal `1RZ`. G12-8 and G12-8S halt on H1, so σ = N.
-  G12-9 and G12-9B halt on H0, so σ = N + 1.
+  G12-9 and G12-9B halt on H0, so σ = N + 1. U166 counts the same final instruction on B1, with σ = N.
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
   on a 1 (K1, K2, K3: F1 undefined; champ_231/232: C1 undefined; M8 and h003: H1 undefined; Q9: I1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
   halted configuration; where it is `1RZ` read on a 0 (n1, C4, P12, M13_19, M14_fw3x4, J15_fw13, J16_w2, J17_champ, J19_sq, J20_cube, B21, W2PR, and the previous entries M11b, M12, M13, M13b, M14, M14b, M14d_18, M14_fw3, M16_B, M16_C, M17_B, J18_w2_C, M18_229round, BB18_fw3, J19, M19_fw4 and J20), σ = N + 1; R18c (R1), the previous BB(18) entries R18a (R1) and M18_4round (R1) and the earlier BB(19) entry M19_fw4_A (S1) halt on
@@ -742,6 +746,8 @@ elsewhere point at these paths.
 
 | | machine | entry | superseded by | why the files remain |
 |---|---|---|---|---|
+| BB(8) | [G12-8S](BB8/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0LC0RF_0RG1RH_1RA1RF_1RE1RZ.md), f_(ω+1)(172) < σ < t < f_(ω+1)(173) | December 2026 | [U166](#u166), above the G12-8S time bound | [Proofs and comparison](BB8/verify_split/) |
+| BB(8) | [G12-8](BB8/verify_g12/), f_(ω+1)(97) < σ < t < f_(ω+1)(98) | 2026-12-15 | G12-8S | The [direct comparison](BB8/verify_split/comparison/Split/Compare.v) and later entries use its files |
 | BB(8) | [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md), f_ω³(12) < σ < f_ω³(13) | 2026-10-19 (#27) to 2026-12-15 | G12-8 (above M8's `m8_coarse` upper bound) | [M8 proofs](BB8/verify_m8/), CI `bb8-m8` |
 | BB(8) | [`1RB0RA_..._1LC0RH_1RG1LF`](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1RZ0LC_1RG1LD_1LC0RH_1RG1LF.txt) (champ35), σ = 12·(2↑^37 3) + 59 exactly | 2026-10-04 to 2026-10-18 | M8 (`m8_beats_champ35`) | M8's comparison loads its Coq files ([`BB8/verify/`](BB8/verify/), CI `bb8`); n1 and T12a begin with its computation |
 | BB(9) | [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md), f_(ω+1)(f_9(f_9(100))) < σ < t | 2026-12-15 (#78) | G12-9B (`compare_countdowns`) | [G12-9 proofs](BB9/verify_g12/) used by G12-9B and its comparisons, CI `bb9-g12` |
@@ -773,7 +779,7 @@ elsewhere point at these paths.
   re-check the write-ups' rules), and a `README.md` index.
 - `FGH/`: the multi-symbol entries' bounds in the fast-growing hierarchy (`KnuthFGH.v` and one file per entry).
 - `ZF/`, `PA/`: the consistency machines, each with its own `check.py` (see their READMEs).
-- [G12-8S](BB8/verify_split/), [G12-8](BB8/verify_g12/), [G12-9](BB9/verify_g12/) and
+- [U166](BB8/verify_u166/), [G12-8S](BB8/verify_split/), [G12-8](BB8/verify_g12/), [G12-9](BB9/verify_g12/) and
   [G12-9B](BB9/verify_bank/) each have a `check.py` that rebuilds from source,
   checks assumptions and runs `coqchk`.
 - [`.github/workflows/coq.yml`](.github/workflows/coq.yml) builds the existing entries except BB(10) (about 20 min), M11b's comparison with n1 (about 6 min), T12a in BB(12)
