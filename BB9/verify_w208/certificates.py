@@ -108,8 +108,14 @@ Proof. exact {proof}. Qed.
 """
 
 
-def generate_phase(mode, phase, archive):
-    """Yield (logical source name, bytes) in dependency order."""
+def generate_phase(mode, phase, archive, *, compact=False):
+    """Yield (logical source name, bytes) in dependency order.
+
+    With compact enabled, reduce the row projection once per block.
+    Later scalar checks can then load the plans without evaluating all
+    the tape witnesses again. The proof of each block still checks the
+    full rows. Coq's conversion check at the join equates the two views.
+    """
     if mode not in (208, 211) or not phase.isascii() or not phase.isalnum():
         raise ValueError('Unexpected tape mode or phase.')
     start = dest = None
@@ -130,7 +136,14 @@ def generate_phase(mode, phase, archive):
             for j in range(0, len(entries), GROUP):
                 label = f's{number * ENTRIES + j:06d}'
                 code.append(block(entries[j:j+GROUP], mode, label))
-                plans.append(f'(program_of rows_{label})')
+                if compact:
+                    code.append(f"""Definition actions_{label} :=
+  Eval cbv beta iota zeta delta [program_of map row_plan rows_{label} direct jump]
+  in program_of rows_{label}.
+""")
+                    plans.append(f'actions_{label}')
+                else:
+                    plans.append(f'(program_of rows_{label})')
                 proofs.append(f'checked_{label}')
             probes = sum(row[2] for row in entries)
             total += probes
@@ -147,4 +160,5 @@ def generate_phase(mode, phase, archive):
 
 def tape_files():
     for phase in PHASES:
-        yield from generate_phase(208, phase, HERE / 'hints' / f'{phase}.jsonl.gz')
+        yield from generate_phase(208, phase, HERE / 'hints' / f'{phase}.jsonl.gz',
+                                  compact=True)
