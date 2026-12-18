@@ -1,4 +1,4 @@
-"""Check the W208-I comparison, tape certificates and growth argument."""
+"""Check all four W208-I tables, their six-iterate bound and their exact comparisons."""
 import argparse
 import os
 from pathlib import Path
@@ -37,6 +37,17 @@ THEOREMS = (
     'Five.Passage.arithmetic_middle',
     'Five.Verified.five_programs',
     'Five.Verified.six_iterates',
+    'Cross.Conventions.unique_counts',
+    'Cross.Conventions.preceding_halt',
+    'Round.RoundTrip.first_round',
+    'Round.RoundTrip.next_round',
+    'Cross.Assembly.arithmetic_from_rounds',
+    'Cross.Complete.w208_arithmetic',
+    'Cross.Complete.w208_and_relatives',
+    'Cross.Complete.nine_state_bound',
+    'Cross.Complete.BB9_lower',
+    'Cross.Complete.order_of_runs',
+    'Cross.Complete.stronger_than_bank_target',
 )
 
 

@@ -7,7 +7,7 @@ Equal   1RB0LF_0RC0RG_1LB1RD_0LE1RZ_1RF0LE_1LA1LE_0RH1RA_1RI1RG_1RE1RH
 Time    1RB0LG_0RC0RH_1LB0RD_1LE1RZ_1RF1RI_1RG0LF_1LA1LF_0RI1RA_1RE1RH
 ~~~
 
-All four machines have the same **on-paper lower bound** on the number of ones
+All four machines have the same **Coq lower bound** on the number of ones
 and the number of steps from a blank tape in A. With $\Delta=f_{\omega+1}$,
 
 $$\Delta^6(273)<\sigma<t.$$
@@ -76,10 +76,15 @@ proves these formulas from a common route to the terminal test.
 
 ## Verification and credit
 
-[Verification instructions](verify_w208/) give the exact Coq statements and
-the separate finite replay. The theorem **six_iterates** takes the arithmetic
-execution of the nine programs as a premise. The [paper proof](verify_w208/proof/PROOF.md)
-uses the finite calculations and a return induction for that premise.
+[Complete.v](verify_w208/Cross/Complete.v) proves the score and time bound for
+every table in `nine_state_bound`. The theorem `w208_and_relatives` supplies
+the exact formulas above. The proof of `order_of_runs` uses uniqueness of
+each result, and `BB9_lower` also gives the time bound with BusyCoq's counting
+convention. These statements have no replay or return hypotheses.
+
+[Verification instructions](verify_w208/) cover the Coq build and a separate
+finite replay. The [five-round argument](verify_w208/proof/PROOF.md) explains
+the checks and points to the relevant Coq files.
 
 Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found and analysed
 the four machines and wrote the proofs. [Credits](verify_w208/CREDITS.md)

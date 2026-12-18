@@ -6,7 +6,7 @@
 
 The [machine write-up](../1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md)
 gives all four tables and their exact comparisons.
-The score bound $f_{\omega+1}^{\,6}(273)<\sigma<t$ is **on paper**.
+The score bound $f_{\omega+1}^{\,6}(273)<\sigma<t$ is proved in [Complete.v](Cross/Complete.v) for all four.
 Time and score include the final step and write.
 
 ## Coq 8.20.1
@@ -25,11 +25,11 @@ Shared files come from [U166](../../BB8/verify_u166/), [BB8 G12](../../BB8/verif
 Use **--hashes-only** to check input and generated source digests and
 **--out DIR** to save the build and logs outside the default **recheck** directory.
 
-The [shared driver](../../BB8/verify_g12/replay.py) requires all 24 reports in
+The [shared driver](../../BB8/verify_g12/replay.py) requires all 35 reports in
 [Probe/Statements.v](Probe/Statements.v) to say “Closed under the global context”.
 It also runs **coqchk -bytecode-compiler yes** on that module and its dependencies.
 This trusts Coq's fast evaluator for vm_compute, just as coqc does.
-CI runs these checks in **bb9-w208**.
+CI runs these checks in **bb9-w208**. The manifest covers 244 input files.
 
 | File | What Coq checks |
 | --- | --- |
@@ -38,6 +38,9 @@ CI runs these checks in **bb9-w208**.
 | [Word.v](Return/Word.v), [Join.v](Return/Join.v) and [Verified.v](Five/Verified.v) | All nine tape programs, their endpoints, the counts of successful probes and the correspondence with counter executions. |
 | [Pulse23.v](Return/Pulse23.v) and [Pulse5.v](Return/Pulse5.v) | The congruences at two and three, the initial residue and the normalized 5-adic defect of a producing call. |
 | [Switches.v](Return/Switches.v) | The five counts of ordinary returns and projected switch residues under the specified scalar recurrence. |
+| [Execute.v](../../BB8/verify_u166/Round/Execute.v) and [RoundTrip.v](../../BB8/verify_u166/Round/RoundTrip.v) | Actual executions from the certified return maps, including induction up to each switch. |
+| [Opening.v](Cross/Opening.v), [Ordinary.v](Cross/Ordinary.v) and the [five switches](Cross/) | The counter checks at the entry, on the three recurring programs and at each exceptional return. |
+| [Assembly.v](Cross/Assembly.v) and [Complete.v](Cross/Complete.v) | All five counter executions and their growth witnesses, then the unconditional bounds and comparisons for the literal tables. |
 | [Five.v](Five/Five.v) and [Passage.v](Five/Passage.v) | Growth from five successive witnesses, and composition of counter executions with the tape programs. |
 
 [certificates.py](certificates.py) expands the compressed [hints](hints/) into
@@ -46,11 +49,18 @@ repeated bodies with symbolic counts. The three middle rounds share one
 ordinary program. The generator can fail to produce an accepted certificate.
 Coq checks the result, including the joins between batches.
 
-The theorem **six_iterates** in [Verified.v](Five/Verified.v) begins with
-**arithmetic w208_programs →**. The [premise](Five/Passage.v) requires the
-actual counter executions through all five rounds and their growth witnesses.
-The closed assumption reports apply to the implication. Establishing this
-premise still uses the written induction and finite calculations below.
+[Complete.v](Cross/Complete.v) proves **w208_arithmetic**, discharging the
+hypothesis of **six_iterates** in [Verified.v](Five/Verified.v). The main
+theorems can be read directly in [Complete.v](Cross/Complete.v).
+
+- **w208_and_relatives** gives one triple T, S, k describing all four runs.
+- **nine_state_bound** proves the lower bound on time and score for each table.
+- **BB9_lower** places the same bound below any common upper bound on the
+  nine-state running times, even with the final step omitted.
+- **order_of_runs** proves the strict time order and the score order, including
+  the tie between W208-I and Equal.
+- **stronger_than_bank_target** compares the lower bound expressions for this
+  family and G12-9B.
 
 ## Finite replay and written proof
 
@@ -67,7 +77,7 @@ successful probes and final word. The Coq comparison carries that route to
 the four nine-state tables. CI runs **bb9-w208-replay** separately so the two
 checks can run concurrently.
 
-The [written proof](proof/PROOF.md) describes how these tests suffice,
+The [written proof](proof/PROOF.md) explains the replay and the Coq proof,
 using the [shared return argument](../../BB8/verify_u166/proof/PROOF.md)
 through Section 6.
 

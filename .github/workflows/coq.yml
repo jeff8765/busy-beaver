@@ -1671,7 +1671,7 @@ jobs:
           git clone https://github.com/meithecatte/busycoq.git "$RUNNER_TEMP/busycoq"
           git -C "$RUNNER_TEMP/busycoq" checkout --detach "$BUSYCOQ_COMMIT"
 
-      - name: Check the W208-I tape, switch residues and conditional bound in Coq
+      - name: Check the W208-I six-iterate bound and all three comparisons in Coq
         working-directory: BB9/verify_w208
         run: |
           python3 -I -B check.py --busy "$RUNNER_TEMP/busycoq/verify" --out "$RUNNER_TEMP/w208" || {

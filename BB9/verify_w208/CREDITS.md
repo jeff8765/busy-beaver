@@ -10,7 +10,7 @@ gives the changed transitions, the reference table and the comparison of the fou
 * G12 has seven states and proved score above f_(ω+1)(30).
   W208 redirects its E0 halt to a probe. W208-I extends that probe by one cell.
   The [U166 package](../../BB8/verify_u166/) uses the same counter representation
-  and has a four-round on-paper bound of f_(ω+1)⁵(273). W208-I uses five rounds.
+  and has a four-round Coq bound of f_(ω+1)⁵(273). W208-I uses five rounds.
 * [BusyCoq](https://github.com/meithecatte/busycoq/tree/bd2e36f6aa204eb011742d2ca6c8741102b2e59e)
   supplies the machine semantics. See its [license](https://github.com/meithecatte/busycoq/blob/bd2e36f6aa204eb011742d2ca6c8741102b2e59e/LICENSE)
   and [LibTactics license](https://github.com/meithecatte/busycoq/blob/bd2e36f6aa204eb011742d2ca6c8741102b2e59e/LICENSE-LibTactics).
@@ -28,6 +28,8 @@ gives the changed transitions, the reference table and the comparison of the fou
   The [return proofs](Return/) develop the modular calculations and certified tape interpreter
   for these two probes. The [five-round proofs](Five/) treat the new parameters,
   the blank starts, the common computation and the exact times and scores.
+  The [five-round execution](Cross/) uses the shared [return induction](../../BB8/verify_u166/Round/)
+  and [growth and interval lemmas](../../BB8/verify_u166/Repair/).
 
 Adapted material is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Attribution does not imply endorsement.

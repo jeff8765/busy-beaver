@@ -3,7 +3,7 @@
 Let $f_0(x)=x+1$, $f_{i+1}(x)=f_i^x(x)$, $\Omega(x)=f_x(x)$ and
 $\Delta(x)=\Omega^x(x)$. Superscripts count iterations. These are the
 [repository conventions](../../../BB7/verify_g12/GCert/Fgh.v).
-The claim is $\Delta^6(273)<\sigma<t$ for each of the four
+The [Coq theorem](../Cross/Complete.v) gives $\Delta^6(273)<\sigma<t$ for each of the four
 [nine-state machines](../../1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md).
 Here $t$ counts all transitions through the move into Z and $\sigma$ counts
 ones after the final write.
@@ -254,7 +254,41 @@ The total count of successful probes is
 $$k=148+4N_1+2N_2+2N_3+2N_4+N_5.$$
 
 [Compare.v](../Five/Compare.v) turns the common route into the four exact
-time and score formulas. [Passage.v](../Five/Passage.v) specifies the
-remaining scalar execution and growth witnesses. The argument above and
-the finite checks supply this part on paper. [Verified.v](../Five/Verified.v)
-states the corresponding Coq implication.
+time and score formulas.
+
+## 6. From the finite programs to a proof in Coq
+
+The Coq proof checks the nine programs for the four nine-state tables directly.
+The Python replay provides a separate calculation with the eight-state reference table.
+The following files connect the return argument to actual counter executions.
+
+1. [Execute.v](../../../BB8/verify_u166/Round/Execute.v) interprets the same
+   plans as the word checker. Each entry in the power table records an actual
+   producing call. The bounds, residues and coefficients describe the same
+   register values. A successful execution supplies the predicates on
+   multiplicities required by [Join.v](../Return/Join.v).
+2. [Opening.v](../Cross/Opening.v) checks the opening and
+   [Ordinary.v](../Cross/Ordinary.v) checks the three ordinary programs.
+   The 46-fold program works for three different incoming precisions.
+   [Profiles.v](../../../BB8/verify_u166/Round/Profiles.v) checks the five
+   sets of numerical hypotheses. [Policy.v](../../../BB8/verify_u166/Round/Policy.v)
+   combines the scalar 5-adic calculation with the 2- and 3-adic bounds.
+   [RoundTrip.v](../../../BB8/verify_u166/Round/RoundTrip.v) obtains the
+   number of returns from the actual producing call and proves by induction
+   that the program runs that many times and reaches the exceptional boundary.
+3. The five separate switch checks are [First](../Cross/First.v),
+   [Second](../Cross/Second.v), [Third](../Cross/Third.v),
+   [Fourth](../Cross/Fourth.v) and [Last](../Cross/Last.v).
+   On switch 1 the leading terms of a marker count cancel.
+   [Cancellation.v](../../../BB8/verify_u166/Repair/Cancellation.v)
+   computes a more precise bound for that marker at plan 5591, numbering
+   plans from zero. On switch 3 the separate modular calculations lose
+   too many digits. [Staged.v](../../../BB8/verify_u166/Round/Staged.v)
+   checks the full coefficient rows up to plan 9999 to recover their
+   joint congruence before continuing.
+4. [Assembly.v](../Cross/Assembly.v) joins the five rounds and the last
+   switch. The resulting theorem `w208_arithmetic` proves the hypothesis of
+   [`six_iterates`](../Five/Verified.v). The [final theorems](../Cross/Complete.v)
+   have no arithmetic or replay premise. [Conventions.v](../Cross/Conventions.v)
+   proves uniqueness of the time and score and translates the time to BusyCoq's
+   convention of stopping before the final write and move.
