@@ -54,6 +54,7 @@ notebook: only what is proved here counts.
 | Additional result | machine | on-paper bound | found by | added |
 |---|---|---|---|---|
 | [BB(8)](#u166) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
+| [BB(9)](#w208-i) | [W208-I](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) | f_(ω+1)⁶(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;17 |
 
 Each row label links to the entry's record under [Entry details](#entry-details): the machine string, the full
 statement, the theorem names, how it is checked and the credit. The machine name links to its write-up. σ and N
@@ -172,6 +173,22 @@ The earlier entry [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG-
 The final score exceeds the entire running times of both [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md)
 and [maxilism’s December R4_1](https://wiki.bbchallenge.org/wiki/Champions).
 [BB9/](BB9/) lists the tables, comparisons and earlier entries.
+
+##### W208-I
+
+[Write-up](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) · [Coq and finite replay](BB9/verify_w208/)
+
+~~~text
+1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ
+~~~
+
+- **On paper** — f_(ω+1)⁶(273) < σ < t, including the final write and step. The superscript counts iterations.
+  The [five-round argument](BB9/verify_w208/proof/PROOF.md) locates the first failed two-cell test.
+- **Coq** — [The tape checks](BB9/verify_w208/Five/Verified.v) cover the opening, all five switches and the repeated
+  words. The bound theorem **six_iterates** requires the [arithmetic execution](BB9/verify_w208/Five/Passage.v).
+  [Three comparisons](BB9/verify_w208/Five/Compare.v) give exact differences in steps and scores on this run.
+- **Credit** — Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found the machines and wrote the proofs.
+  See [credits](BB9/verify_w208/CREDITS.md) for maxilism's return method and the shared code.
 
 #### BB(10)
 

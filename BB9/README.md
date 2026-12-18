@@ -25,6 +25,27 @@ In the working labels of G12's sweep proof, G12-9B changes B1 from `1LD` to `1LH
 It adds H = `1LA1RF` and I = `1RB1LF` and starts in I. OpenAI Codex (GPT-6) found and analysed
 the new machine and wrote the Coq proof and comparisons on 2026-12-15.
 
+## Additional result | W208-I and three relatives
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ
+
+All four machines have the on-paper bound f_(ω+1)⁶(273) < σ < t, counting the final write and step.
+W208-I changes G12's E0 from **1RZ** to **0RH** and adds two states.
+Its first test of **01** after a sequence of **00** tests occurs in the fifth switch of the return map.
+The final **1RZ** writes one on one for each machine.
+
+The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) gives the four tables and compared runs.
+For W208-I time T, score S and k successful tests, Ones has time T+4 and score S+1.
+Equal has time T+2k+8 and score S. Time has time T+4k+10 and score S−1.
+These differences follow from the [Coq comparison](verify_w208/Five/Compare.v)
+on the common route. The [bound theorem](verify_w208/Five/Verified.v) assumes the
+[arithmetic execution](verify_w208/Five/Passage.v), addressed by the
+[written argument and finite replay](verify_w208/proof/PROOF.md).
+
+[Verification instructions](verify_w208/) cover both CI jobs. Jeff Ketchersid directed the search.
+OpenAI Codex (GPT-6) found and analysed the machines and wrote the proofs.
+[Credits](verify_w208/CREDITS.md) include the proof bases.
+
 ## Superseded entry | G12-9
 
     1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD
