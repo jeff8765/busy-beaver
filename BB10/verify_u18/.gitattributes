@@ -1,0 +1,3 @@
+# Preserve the recorded manifest digest on every platform.
+sources.sha256 text eol=lf
+*.jsonl.gz binary

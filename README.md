@@ -21,7 +21,7 @@ notebook: only what is proved here counts.
 | [**BB(7)**](#bb7) | [G12](BB7/verify_g12/README.md) | f_(ω+1)(30) < σ | Ketchersid | 2026&#8209;12&#8209;15 |
 | [**BB(8)**](#bb8) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
 | [**BB(9)**](#bb9) | [W208-I family](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) | f_(ω+1)⁶(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;17 |
-| [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
+| [**BB(10)**](#bb10) | [U18](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md) | f_(ω+1)⁷(362) < σ < t − 1 | Ketchersid and Codex | 2026&#8209;12&#8209;18 |
 | [**BB(11)**](#bb11) | [C4](BB11/1RB1RH_1RC0LD_1LD1RJ_1LE1LB_1LF1LE_1RG0LE_1RA1RG_0LI1LF_0RC1LI_1RK0RG_1RZ0LB.md) | f_(ω+2)(f_(ω+2)(f_5(34))) < N | this project | 2026&#8209;11&#8209;13 |
 | [**BB(12)**](#bb12) | [P12](BB12/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1RZ1RF_0LL0RA_1RA0LH_1LG1LH_1RK0LJ_1LH1LI_0LL0RD_0LH1LK.md) | f_(ω+2)^8(f_3(6)) < N | this project | 2026&#8209;11&#8209;15 |
 | [**BB(13)**](#bb13) | [M13_19](BB13/1RB1RA_1RI1RC_0LD1LG_0RE1LD_0LM1RF_1RG0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_1RZ0LL_0LM1LK_0LG1LL.md) | f_(ω+2)^19(f_ω(3)) < N | Argon | 2026&#8209;11&#8209;12 |
@@ -179,17 +179,23 @@ Time    1RB0LG_0RC0RH_1LB0RD_1LE1RZ_1RF1RI_1RG0LF_1LA1LF_0RI1RA_1RE1RH
 
 #### BB(10)
 
-**n1** · [write-up](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md)
+##### U18
 
-```
-1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC
-```
+[Write-up](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md) · [Coq proof](BB10/verify_u18/) · [Proof guide](BB10/verify_u18/PROOF.md)
 
-- **Proved (Coq):** f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), σ = N + 1, T = 2↑^37 3
-- **Main theorems:** `halt`, `score_exact`, `fgh_level`, `beats_champion`, `beats_graham`
-- **Checked:** local build (about 20 min)
-- **Found by:** this project
-- **Added:** 2026-10-08 (#3)
+~~~text
+1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ
+~~~
+
+- **Proved in Coq** — f_(ω+1)⁷(362) < σ < t − 1, counting the final write and step.
+  The superscript counts iterations. Six rounds of a common 140-fold return lead to the halt.
+- **Main theorems** — [`ten_state_bound`, `every_run` and `BB10_lower`](BB10/verify_u18/Cross/Complete.v)
+- **Verification** — CI job `bb10-u18` [rebuilds 263 Coq modules](BB10/verify_u18/), checks 60 closed statements
+  and runs `coqchk`. Job `bb10-u18-examples` checks the [finite examples](BB10/verify_u18/examples.py).
+- **Credit** — Jeff Ketchersid found [G12](BB7/verify_g12/) and directed the search. OpenAI Codex (GPT-6)
+  found U18, analysed it and wrote the proof. See [credits](BB10/verify_u18/CREDITS.md) for maxilism’s return method.
+
+[BB10/](BB10/) retains the previous entry, n1.
 
 #### BB(11)
 
@@ -590,6 +596,7 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 - For G12-8, G12-8S, G12-9 and G12-9B, t counts steps through the literal `1RZ`. G12-8 and G12-8S halt on H1, so σ = N.
   G12-9 and G12-9B halt on H0, so σ = N + 1. U166 counts the same final instruction on B1, with σ = N.
   W208-I halts on I1 and its three relatives on D1. All four count the final `1RZ`, with σ = N.
+  U18 halts on J1, also with `1RZ` and σ = N. Its t includes the last step, so BusyCoq counts t − 1.
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
   on a 1 (K1, K2, K3: F1 undefined; champ_231/232: C1 undefined; M8 and h003: H1 undefined; Q9: I1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
   halted configuration; where it is `1RZ` read on a 0 (n1, C4, P12, M13_19, M14_fw3x4, J15_fw13, J16_w2, J17_champ, J19_sq, J20_cube, B21, W2PR, and the previous entries M11b, M12, M13, M13b, M14, M14b, M14d_18, M14_fw3, M16_B, M16_C, M17_B, J18_w2_C, M18_229round, BB18_fw3, J19, M19_fw4 and J20), σ = N + 1; R18c (R1), the previous BB(18) entries R18a (R1) and M18_4round (R1) and the earlier BB(19) entry M19_fw4_A (S1) halt on
@@ -743,6 +750,7 @@ elsewhere point at these paths.
 | BB(9) | [`1RB0RA_..._1RI---_0RI0RF`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_0RG1LD_0LH1LH_1RI---_0RI0RF.md) (C04), f_ω³(12) < σ < f_ω³(13) | 2026-10-18 to 2026-10-19 | M8 (8 states, the same score) | the proof base of M8, f3_0RC, C7 and h003 ([`BB9/verify_c04/`](BB9/verify_c04/), CI `bb9-c04`) |
 | BB(9) | [`1RB0RD_..._1RD1RI_1RZ1RA`](BB9/1RB0RD_1LC1LC_0RA0LB_1RE1RD_0LG0LF_1LE1LF_0RH1LG_1RD1RI_1RZ1RA.md) (fw2, by Argon), f_ω(f_ω(465009)) < σ | 2026-10-17 to 2026-10-18 | C04 (`c04_beats_fw2`) | C04's tree uses copies of its files ([`BB9/verify_fw2/`](BB9/verify_fw2/), CI `bb9-fw2`) |
 | BB(9) | [`1RB0RA_..._0RG0RE_0LH1RZ`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_1RG1LD_0RH0RF_0RG0RE_0LH1RZ.txt) (the 2026-10-07 record), σ = 3·(2↑^(6T−33) 8) + (54T + 26)/5, T = 2↑^13 3 | 2026-10-07 to 2026-10-17 | fw2 (`fw2_beats_record`) | kept as published ([`BB9/verify/`](BB9/verify/)); fw2's comparison uses copies of its Coq files |
+| BB(10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md), f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), σ = N + 1, T = 2↑^37 3 | 2026-10-08 to 2026-12-18 | [U18](#u18) (larger proved lower bound, no direct comparison of running times) | [Exact score and comparisons](BB10/verify/), local build |
 | BB(11) | [`1RG0LH_..._1LH1LI_1LJ1RE`](BB11/1RG0LH_1RK1RC_0LD1LA_0RE1LD_0LI1RF_1RZ0RG_1RB1RG_1LA1LH_0LK0LJ_1LH1LI_1LJ1RE.md) (M11b, by Argon), f_(ω+1)(f_ω(f_ω(5))) < N, σ = N + 1 < f_(ω+1)(f_ω(f_ω(6))) | 2026-10-26 to 2026-11-13 | C4 (`beats_M11b_score`, against its exact score) | C4's comparison loads its Coq files; its comparison with n1 stays ([`BB11/verify/`](BB11/verify/), CI `bb13-bb14`) |
 | BB(12) | [`1RB1RA_..._1RZ0LL_0LH1LK`](BB12/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1LK1RF_1RG0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_1RZ0LL_0LH1LK.md) (M12, by Argon), f_(ω+2)(f_(ω+1)(f_(ω+1)(3))) < σ | 2026-10-26 to 2026-11-15 (from 2026-11-13 below BB(11) + 1 via C4, `beats_M12_exact`) | P12 (`beats_C4_exact`, against C4's exact score) | C4's comparison loads its Coq files and P12 uses copies of its busycoq files; M13b and M14b are built on the machine ([`BB12/verify_m12/`](BB12/verify_m12/), CI `bb13-bb14`) |
 | BB(13) | [`1RB1RA_..._0LH1LK_1RZ0LH`](BB13/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1LK1RF_1RM0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_0LL0LL_0LH1LK_1RZ0LH.md) (M13b), f_(ω+2)^6(f_(ω+1)(f_(ω+1)(3))) < σ | 2026-10-28 to 2026-11-12 | M13_19 (`beats_M13b_exact`, against its exact score) | M13_19's comparison loads its Coq files ([`BB13/verify_m13b/`](BB13/verify_m13b/), CI `bb13-bb14`) |
@@ -764,10 +772,11 @@ elsewhere point at these paths.
   re-check the write-ups' rules), and a `README.md` index.
 - `FGH/`: the multi-symbol entries' bounds in the fast-growing hierarchy (`KnuthFGH.v` and one file per entry).
 - `ZF/`, `PA/`: the consistency machines, each with its own `check.py` (see their READMEs).
-- [U166](BB8/verify_u166/), [W208-I](BB9/verify_w208/), [G12-8S](BB8/verify_split/), [G12-8](BB8/verify_g12/), [G12-9](BB9/verify_g12/) and
+- [U166](BB8/verify_u166/), [W208-I](BB9/verify_w208/), [U18](BB10/verify_u18/),
+  [G12-8S](BB8/verify_split/), [G12-8](BB8/verify_g12/), [G12-9](BB9/verify_g12/) and
   [G12-9B](BB9/verify_bank/) each have a `check.py` that rebuilds from source,
   checks assumptions and runs `coqchk`.
-- [`.github/workflows/coq.yml`](.github/workflows/coq.yml) builds the existing entries except BB(10) (about 20 min), M11b's comparison with n1 (about 6 min), T12a in BB(12)
+- [`.github/workflows/coq.yml`](.github/workflows/coq.yml) builds the existing entries except n1 in BB(10) (about 20 min), M11b's comparison with n1 (about 6 min), T12a in BB(12)
   (about 3 h) and stage 2 of fw2 (about 2 h); their recorded local builds are in their directories. On a pull request
   a job runs only when its entry's files (or files it depends on) change; editing the workflow alone runs no job. Every
   job runs in the weekly scheduled run and on manual runs (Actions > Coq proofs > Run workflow).
