@@ -20,8 +20,8 @@ notebook: only what is proved here counts.
 |---|---|---|---|---|
 | [**BB(7)**](#bb7) | [G12](BB7/verify_g12/README.md) | f_(ω+1)(30) < σ | Ketchersid | 2026&#8209;12&#8209;15 |
 | [**BB(8)**](#bb8) | [U166](BB8/0RB0RC_0LC1RZ_0RD1RH_1RE1RC_1RF1RD_1RG0LF_1LH1LF_1RA0LG.md) | f_(ω+1)⁵(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;16 |
-| [**BB(9)**](#bb9) | [W208-I family](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) | f_(ω+1)⁶(273) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;17 |
-| [**BB(10)**](#bb10) | [U18](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md) | f_(ω+1)⁷(362) < σ < t − 1 | Ketchersid and Codex | 2026&#8209;12&#8209;18 |
+| [**BB(9)**](#bb9) | [g97875 and g101474](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH.md) | f_(ω+1)⁶(538) < σ < t | Ketchersid and Codex | 2026&#8209;12&#8209;19 |
+| [**BB(10)**](#bb10) | [B19027](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LC_0LC1RZ.md) | f_(ω+1)⁸(362) < σ < t − 1 | Ketchersid and Codex | 2026&#8209;12&#8209;19 |
 | [**BB(11)**](#bb11) | [C4](BB11/1RB1RH_1RC0LD_1LD1RJ_1LE1LB_1LF1LE_1RG0LE_1RA1RG_0LI1LF_0RC1LI_1RK0RG_1RZ0LB.md) | f_(ω+2)(f_(ω+2)(f_5(34))) < N | this project | 2026&#8209;11&#8209;13 |
 | [**BB(12)**](#bb12) | [P12](BB12/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1RZ1RF_0LL0RA_1RA0LH_1LG1LH_1RK0LJ_1LH1LI_0LL0RD_0LH1LK.md) | f_(ω+2)^8(f_3(6)) < N | this project | 2026&#8209;11&#8209;15 |
 | [**BB(13)**](#bb13) | [M13_19](BB13/1RB1RA_1RI1RC_0LD1LG_0RE1LD_0LM1RF_1RG0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_1RZ0LL_0LM1LK_0LG1LL.md) | f_(ω+2)^19(f_ω(3)) < N | Argon | 2026&#8209;11&#8209;12 |
@@ -156,46 +156,46 @@ The earlier entry [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG-
 
 #### BB(9)
 
-##### W208-I
+##### g97875 and g101474
 
-[Write-up](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md) · [Coq proof and replay](BB9/verify_w208/)
+[Joint write-up](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH.md) · [Coq proof](BB9/verify_g97875/) · [Proof guide](BB9/verify_g97875/PAIR.md)
 
 ~~~text
-W208-I  1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ
-Ones    1RB0LE_1RC0RG_1RD0RA_1LC1RZ_1LA1LF_1RE0LF_0RH1RA_1RI1RG_1RF1RH
-Equal   1RB0LF_0RC0RG_1LB1RD_0LE1RZ_1RF0LE_1LA1LE_0RH1RA_1RI1RG_1RE1RH
-Time    1RB0LG_0RC0RH_1LB0RD_1LE1RZ_1RF1RI_1RG0LF_1LA1LF_0RI1RA_1RE1RH
+g97875   1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH
+g101474  1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG1LI_1RZ0LH
 ~~~
 
-- **Proved in Coq** — f_(ω+1)⁶(273) < σ < t for all four, including the last write and step.
-  The superscript counts iterations. Time runs longest of these four and Ones leaves the most ones.
-- **Main theorems** — [`nine_state_bound`, `BB9_lower`, `w208_and_relatives` and `order_of_runs`](BB9/verify_w208/Cross/Complete.v)
-- **Verification** — [rebuild and check 35 closed theorems](BB9/verify_w208/) in CI job `bb9-w208`.
-  A separate [finite replay](BB9/verify_w208/proof/PROOF.md) follows the five rounds up to the first failed two-cell test.
-- **Credit** — Jeff Ketchersid found [G12](BB7/verify_g12/) and directed the search. OpenAI Codex (GPT-6)
-  found the four machines and wrote the proofs. See [credits](BB9/verify_w208/CREDITS.md) for maxilism's return method.
+- **Proved in Coq** — f_(ω+1)⁶(538) < σ < t for both, including the last write and step.
+  g97875 runs two steps longer per successful test. [g101474](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG1LI_1RZ0LH.md) leaves one extra one.
+- [`pair_runs` and `order_of_runs`](BB9/verify_g97875/PairCross/Complete.v) give the exact differences.
+  [`seven_runs`](BB9/verify_g97875/Meter/Compare.v) proves that each leaves more ones than any W208-I variant takes steps.
+- **Verification** — `bb9-g97875` checks 528 modules and 105 closed statements, then runs `coqchk`.
+  `bb9-g97875-examples` checks the [examples](BB9/verify_g97875/examples.py).
+- **Credit** — Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found the pair, analysed it and wrote the proofs.
+  [Credits](BB9/verify_g97875/CREDITS.md) cover maxilism’s return method and the earlier proofs.
 
-[BB9/](BB9/) gives the exact differences in time and score and lists the previous entries.
+[BB9/](BB9/) gives the exact counts relative to one another and lists earlier entries.
 
 #### BB(10)
 
-##### U18
+##### B19027
 
-[Write-up](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md) · [Coq proof](BB10/verify_u18/) · [Proof guide](BB10/verify_u18/PROOF.md)
+[Write-up](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LC_0LC1RZ.md) · [Coq proof](BB10/verify_b19027/) · [Proof guide](BB10/verify_b19027/source_notes/B19027-PROOF.md)
 
 ~~~text
-1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ
+1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LC_0LC1RZ
 ~~~
 
-- **Proved in Coq** — f_(ω+1)⁷(362) < σ < t − 1, counting the final write and step.
-  The superscript counts iterations. Six rounds of a common 140-fold return lead to the halt.
-- **Main theorems** — [`ten_state_bound`, `every_run` and `BB10_lower`](BB10/verify_u18/Cross/Complete.v)
-- **Verification** — CI job `bb10-u18` [rebuilds 263 Coq modules](BB10/verify_u18/), checks 60 closed statements
-  and runs `coqchk`. Job `bb10-u18-examples` checks the [finite examples](BB10/verify_u18/examples.py).
-- **Credit** — Jeff Ketchersid found [G12](BB7/verify_g12/) and directed the search. OpenAI Codex (GPT-6)
-  found U18, analysed it and wrote the proof. See [credits](BB10/verify_u18/CREDITS.md) for maxilism’s return method.
+- **Proved in Coq** — f_(ω+1)⁸(362) < σ < t − 1, counting the final write and step.
+  Changing U18's I1 from `1LB` to `1LC` adds a seventh round of the 140-fold return.
+- [`ten_state_bound` and `BB10_lower`](BB10/verify_b19027/Cross/Complete.v) give the lower bound.
+  [`from_blank`](BB10/verify_b19027/Evidence/Ranking.v) proves that B19027 leaves more ones than U18 takes steps.
+- **Verification** — `bb10-b19027` checks 539 modules and 132 closed statements, then runs `coqchk`.
+  `bb10-b19027-examples` checks the [examples](BB10/verify_b19027/examples.py) and their U18 counterparts.
+- **Credit** — Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found B19027, analysed it and wrote the proof.
+  [Credits](BB10/verify_b19027/CREDITS.md) cover maxilism’s return method and the earlier proofs.
 
-[BB10/](BB10/) retains the previous entry, n1.
+[BB10/](BB10/) retains U18 and n1.
 
 #### BB(11)
 
@@ -596,7 +596,8 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 - For G12-8, G12-8S, G12-9 and G12-9B, t counts steps through the literal `1RZ`. G12-8 and G12-8S halt on H1, so σ = N.
   G12-9 and G12-9B halt on H0, so σ = N + 1. U166 counts the same final instruction on B1, with σ = N.
   W208-I halts on I1 and its three relatives on D1. All four count the final `1RZ`, with σ = N.
-  U18 halts on J1, also with `1RZ` and σ = N. Its t includes the last step, so BusyCoq counts t − 1.
+  g97875 and g101474 halt on I0 with `1RZ` and σ = N + 1.
+  U18 and B19027 halt on J1, also with `1RZ` and σ = N. Their t includes the last step, so BusyCoq counts t − 1.
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
   on a 1 (K1, K2, K3: F1 undefined; champ_231/232: C1 undefined; M8 and h003: H1 undefined; Q9: I1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
   halted configuration; where it is `1RZ` read on a 0 (n1, C4, P12, M13_19, M14_fw3x4, J15_fw13, J16_w2, J17_champ, J19_sq, J20_cube, B21, W2PR, and the previous entries M11b, M12, M13, M13b, M14, M14b, M14d_18, M14_fw3, M16_B, M16_C, M17_B, J18_w2_C, M18_229round, BB18_fw3, J19, M19_fw4 and J20), σ = N + 1; R18c (R1), the previous BB(18) entries R18a (R1) and M18_4round (R1) and the earlier BB(19) entry M19_fw4_A (S1) halt on
@@ -741,7 +742,8 @@ elsewhere point at these paths.
 | BB(8) | [G12-8](BB8/verify_g12/), f_(ω+1)(97) < σ < t < f_(ω+1)(98) | 2026-12-15 | G12-8S | The [direct comparison](BB8/verify_split/comparison/Split/Compare.v) and later entries use its files |
 | BB(8) | [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md), f_ω³(12) < σ < f_ω³(13) | 2026-10-19 (#27) to 2026-12-15 | G12-8 (above M8's `m8_coarse` upper bound) | [M8 proofs](BB8/verify_m8/), CI `bb8-m8` |
 | BB(8) | [`1RB0RA_..._1LC0RH_1RG1LF`](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1RZ0LC_1RG1LD_1LC0RH_1RG1LF.txt) (champ35), σ = 12·(2↑^37 3) + 59 exactly | 2026-10-04 to 2026-10-18 | M8 (`m8_beats_champ35`) | M8's comparison loads its Coq files ([`BB8/verify/`](BB8/verify/), CI `bb8`); n1 and T12a begin with its computation |
-| BB(9) | [G12-9B](BB9/1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF.md), f_(ω+1)(f_ω³(36)) < σ < t | 2026-12-15 to 2026-12-17 | W208-I family (larger proved lower bound, no direct comparison of the runs) | [G12-9B proofs and comparisons](BB9/verify_bank/), CI `bb9-bank` |
+| BB(9) | [W208-I family](BB9/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ.md), f_(ω+1)⁶(273) < σ < t | 2026-12-17 to 2026-12-19 | [g97875 and g101474](#bb9) ([direct comparison](BB9/verify_g97875/Meter/Compare.v)) | [Four runs and finite replay](BB9/verify_w208/), CI `bb9-w208` |
+| BB(9) | [G12-9B](BB9/1RB1LF_0LC1LI_1LD1LB_1LE1LA_1LF0RE_1RG1RE_1LH0RF_1RZ0LB_1LH1RF.md), f_(ω+1)(f_ω³(36)) < σ < t | 2026-12-15 to 2026-12-17 | W208-I family ([direct comparison](BB9/verify_g97875/Link/Runs.v)) | [G12-9B proofs and comparisons](BB9/verify_bank/), CI `bb9-bank` |
 | BB(9) | [G12-9](BB9/1RB0LF_1RC0LB_1LD1LB_1RE0LC_1RH0RF_0RG1RD_1RA1RF_1RZ0RI_0LB0RD.md), f_(ω+1)(f_9(f_9(100))) < σ < t | 2026-12-15 (#78) | G12-9B (`compare_countdowns`) | [G12-9 proofs](BB9/verify_g12/) used by G12-9B and its comparisons, CI `bb9-g12` |
 | BB(9) | [Q9](BB9/1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md), f_(ω+1)(3↑↑↑3) < σ | 2026-11-29 to 2026-12-15 | G12-9 (`both_records`) | [Q9 proofs](BB9/verify_q9/) used by G12-9's comparison, CI `bb9-q9` |
 | BB(9) | [`1RB0RA_..._0LI---_1RI1RC`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC.md) (h003), f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(12))))))) < σ | 2026-10-22 (#36) to 2026-11-29 | Q9 (f_(ω+1) level; no Coq comparison, h003 has no proved upper bound) | kept as published ([`BB9/verify_h003/`](BB9/verify_h003/), CI `bb9-h003`) |
@@ -750,7 +752,8 @@ elsewhere point at these paths.
 | BB(9) | [`1RB0RA_..._1RI---_0RI0RF`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_0RG1LD_0LH1LH_1RI---_0RI0RF.md) (C04), f_ω³(12) < σ < f_ω³(13) | 2026-10-18 to 2026-10-19 | M8 (8 states, the same score) | the proof base of M8, f3_0RC, C7 and h003 ([`BB9/verify_c04/`](BB9/verify_c04/), CI `bb9-c04`) |
 | BB(9) | [`1RB0RD_..._1RD1RI_1RZ1RA`](BB9/1RB0RD_1LC1LC_0RA0LB_1RE1RD_0LG0LF_1LE1LF_0RH1LG_1RD1RI_1RZ1RA.md) (fw2, by Argon), f_ω(f_ω(465009)) < σ | 2026-10-17 to 2026-10-18 | C04 (`c04_beats_fw2`) | C04's tree uses copies of its files ([`BB9/verify_fw2/`](BB9/verify_fw2/), CI `bb9-fw2`) |
 | BB(9) | [`1RB0RA_..._0RG0RE_0LH1RZ`](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_1RG1LD_0RH0RF_0RG0RE_0LH1RZ.txt) (the 2026-10-07 record), σ = 3·(2↑^(6T−33) 8) + (54T + 26)/5, T = 2↑^13 3 | 2026-10-07 to 2026-10-17 | fw2 (`fw2_beats_record`) | kept as published ([`BB9/verify/`](BB9/verify/)); fw2's comparison uses copies of its Coq files |
-| BB(10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md), f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), σ = N + 1, T = 2↑^37 3 | 2026-10-08 to 2026-12-18 | [U18](#u18) (larger proved lower bound, no direct comparison of running times) | [Exact score and comparisons](BB10/verify/), local build |
+| BB(10) | [U18](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md), f_(ω+1)⁷(362) < σ < t − 1 | 2026-12-18 to 2026-12-19 | [B19027](#b19027) ([direct comparison](BB10/verify_b19027/Evidence/Ranking.v)) | [Six rounds and examples](BB10/verify_u18/), CI `bb10-u18` |
+| BB(10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md), f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), σ = N + 1, T = 2↑^37 3 | 2026-10-08 to 2026-12-18 | [U18](BB10/1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ.md) (larger proved lower bound, no direct comparison of running times) | [Exact score and comparisons](BB10/verify/), local build |
 | BB(11) | [`1RG0LH_..._1LH1LI_1LJ1RE`](BB11/1RG0LH_1RK1RC_0LD1LA_0RE1LD_0LI1RF_1RZ0RG_1RB1RG_1LA1LH_0LK0LJ_1LH1LI_1LJ1RE.md) (M11b, by Argon), f_(ω+1)(f_ω(f_ω(5))) < N, σ = N + 1 < f_(ω+1)(f_ω(f_ω(6))) | 2026-10-26 to 2026-11-13 | C4 (`beats_M11b_score`, against its exact score) | C4's comparison loads its Coq files; its comparison with n1 stays ([`BB11/verify/`](BB11/verify/), CI `bb13-bb14`) |
 | BB(12) | [`1RB1RA_..._1RZ0LL_0LH1LK`](BB12/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1LK1RF_1RG0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_1RZ0LL_0LH1LK.md) (M12, by Argon), f_(ω+2)(f_(ω+1)(f_(ω+1)(3))) < σ | 2026-10-26 to 2026-11-15 (from 2026-11-13 below BB(11) + 1 via C4, `beats_M12_exact`) | P12 (`beats_C4_exact`, against C4's exact score) | C4's comparison loads its Coq files and P12 uses copies of its busycoq files; M13b and M14b are built on the machine ([`BB12/verify_m12/`](BB12/verify_m12/), CI `bb13-bb14`) |
 | BB(13) | [`1RB1RA_..._0LH1LK_1RZ0LH`](BB13/1RB1RA_1RI1RC_0LD1LG_0RE1LD_1LK1RF_1RM0RA_1RA0LH_1LG1LH_1RE0LJ_1LH1LI_0LL0LL_0LH1LK_1RZ0LH.md) (M13b), f_(ω+2)^6(f_(ω+1)(f_(ω+1)(3))) < σ | 2026-10-28 to 2026-11-12 | M13_19 (`beats_M13b_exact`, against its exact score) | M13_19's comparison loads its Coq files ([`BB13/verify_m13b/`](BB13/verify_m13b/), CI `bb13-bb14`) |
@@ -772,7 +775,8 @@ elsewhere point at these paths.
   re-check the write-ups' rules), and a `README.md` index.
 - `FGH/`: the multi-symbol entries' bounds in the fast-growing hierarchy (`KnuthFGH.v` and one file per entry).
 - `ZF/`, `PA/`: the consistency machines, each with its own `check.py` (see their READMEs).
-- [U166](BB8/verify_u166/), [W208-I](BB9/verify_w208/), [U18](BB10/verify_u18/),
+- [U166](BB8/verify_u166/), [g97875 and g101474](BB9/verify_g97875/), [B19027](BB10/verify_b19027/),
+  [W208-I](BB9/verify_w208/), [U18](BB10/verify_u18/),
   [G12-8S](BB8/verify_split/), [G12-8](BB8/verify_g12/), [G12-9](BB9/verify_g12/) and
   [G12-9B](BB9/verify_bank/) each have a `check.py` that rebuilds from source,
   checks assumptions and runs `coqchk`.
