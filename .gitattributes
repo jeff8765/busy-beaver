@@ -9,3 +9,8 @@ _CoqProject text eol=lf
 # PA/goldbach: check.py compares the frozen machine files with their sha256 byte for byte, and some of them
 # (spec_pa.py and four of its imports) have CRLF line endings. Store and check out these files unconverted.
 PA/goldbach/machine/** -text
+# Keep these self-contained comparison builds identical in Windows and Linux archives.
+BB9/verify_g97875/** text eol=lf
+BB9/verify_g97875/**/*.gz -text
+BB10/verify_b19027/** text eol=lf
+BB10/verify_b19027/**/*.gz -text

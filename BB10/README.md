@@ -1,6 +1,30 @@
 # BB10/ | 10 states, 2 symbols
 
-## Current entry | U18
+## Current entry | B19027
+
+    1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LC_0LC1RZ
+
+B19027 halts from a blank tape with **f_(ω+1)⁸(362) < σ < t − 1**. The superscript counts iterations.
+The final J1 writes one on one. The score includes that write. Time includes the move into Z, so
+BusyCoq counts t − 1 steps.
+
+Changing U18's I1 from `1LB` to `1LC` gives B19027 a seventh round of the 140-fold return.
+It leaves more ones than U18 takes steps. The [write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LC_0LC1RZ.md)
+explains both the extra round and the comparison.
+
+- [`ten_state_bound`, `every_run` and `BB10_lower`](verify_b19027/Cross/Complete.v) give the new bound.
+- [`strict_improvement` and `from_blank`](verify_b19027/Evidence/Ranking.v) compare the runs using
+  [`U18_time_upper`](verify_b19027/UMeter/Envelope.v).
+- The guides explain [the seven rounds](verify_b19027/source_notes/B19027-PROOF.md) and
+  [the upper bound on U18](verify_b19027/PROOF.md).
+- [Verification](verify_b19027/) covers 539 Coq modules, 132 closed checks and `coqchk`.
+  CI jobs `bb10-b19027` and `bb10-b19027-examples` check the proof and the examples.
+
+Jeff Ketchersid found G12 and directed the search. OpenAI Codex (GPT-6) found B19027, analysed it
+and wrote the proof. See [credits](verify_b19027/CREDITS.md) for maxilism’s return method and
+the earlier developments. Added 2026-12-19.
+
+## Superseded entry | U18
 
     1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RI0RF_0RG1RH_1RA1RF_1RE0RA_0RJ1LB_0LC1RZ
 

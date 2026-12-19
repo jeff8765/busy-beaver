@@ -1,6 +1,40 @@
 # BB9/: 9 states, 2 symbols
 
-## Current entry | W208-I and three relatives
+## Current entries | g97875 for time and g101474 for score
+
+~~~text
+g97875   1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH
+g101474  1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG1LI_1RZ0LH
+~~~
+
+Both machines halt from a blank tape with **f_(ω+1)⁶(538) < σ < t**. The superscript counts iterations.
+The score includes the last write of a one on zero at I0. Time includes the move into Z.
+
+Let t be the time of g101474, s the score of g97875 and k the number of successful tests.
+Then k ≥ f_(ω+1)⁵(538).
+
+| Machine | Time | Score |
+|---|---:|---:|
+| [g97875](1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH.md) | t + 2k | s |
+| [g101474](1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG1LI_1RZ0LH.md) | t | s + 1 |
+
+The machines differ on H1 and I1. Each successful test takes 18 steps in g97875 and 16 in g101474.
+Both final tests take five steps. The second machine then has one more one on the tape.
+Each machine leaves more ones than **any** W208-I variant takes steps.
+
+- [The joint write-up](1RB1RG_1RC0LB_1LD1LB_1RE0LC_1LH0RF_0RG1RD_1RA1RF_1RG0LI_1RZ1LH.md) and [proof guide](verify_g97875/PAIR.md) explain the five rounds.
+- [`pair_runs`, `order_of_runs`, `nine_state_bound` and `BB9_lower`](verify_g97875/PairCross/Complete.v)
+  give the two runs, their differences and the lower bounds.
+- [`seven_runs` and `compare_any`](verify_g97875/Meter/Compare.v) compare the runs with W208-I and G12-9B.
+  The [upper bound](verify_g97875/Meter/Envelope.v) on all four W208-I times is f_(ω+1)⁶(456).
+- [Verification](verify_g97875/) covers 528 Coq modules, 105 closed checks and `coqchk`.
+  CI jobs `bb9-g97875` and `bb9-g97875-examples` check the proof and the examples.
+
+Jeff Ketchersid found G12 and directed the search. OpenAI Codex (GPT-6) found both machines, analysed
+them and wrote the proofs. See [credits](verify_g97875/CREDITS.md) for maxilism’s return method and
+the earlier developments. Added 2026-12-19.
+
+## Superseded entry | W208-I and three relatives
 
 ~~~text
 W208-I  1RB1RG_1RC0LB_1LD1LB_1RE0LC_0RH0RF_0RG1RD_1RA1RF_1RI0LB_0LB1RZ
@@ -32,7 +66,8 @@ Then k ≥ f_(ω+1)⁵(273).
   [Verification](verify_w208/) gives the Coq build and an independent Python replay.
 
 [`stronger_than_bank_target`](verify_w208/Cross/Complete.v) proves that the new lower bound
-exceeds G12-9B's f_(ω+1)(f_ω³(36)). Comparing the actual times and scores remains open.
+exceeds G12-9B's f_(ω+1)(f_ω³(36)). The [later comparison](verify_g97875/Link/Runs.v) also proves that
+every W208-I variant leaves more ones than G12-9B takes steps.
 
 Jeff Ketchersid directed the search. OpenAI Codex (GPT-6) found and analysed the machines
 and wrote the proofs. [Credits](verify_w208/CREDITS.md) include the proof bases.
